@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import {
-  MapPin, Clock, IndianRupee, ArrowRight, Phone,
+  MapPin, Clock, ArrowRight, Phone,
   MessageCircle, ChevronRight, Users, CheckCircle, Navigation,
 } from 'lucide-react'
 import { getRouteBySlug, getRoutesByOriginCity } from '@/lib/services/route-service'
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const gen = generateRouteContent({
     originCity: o.name, destinationCity: d.name,
     distanceKm: route.distanceKm ? Number(route.distanceKm) : null,
-    vehicles: fares.map(f => ({ name: f.vehicleName, oneWayFare: f.oneWayFare })),
+    vehicles: fares.map(f => ({ name: f.vehicleName })),
     slug: route.slug,
   })
   const title = route.seoTitle || gen.seoTitle
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // when it carries no real data — no distance, no fare for any vehicle and no
   // admin-written description. Such pages still render and stay crawlable
   // (noindex, follow) but are kept out of Google's index to avoid index bloat.
-  const hasFare = fares.some((f) => f.oneWayFare != null)
+  const hasFare = fares.some((f) => f.minimumFare != null)
   const isThin = !route.distanceKm && !hasFare && !route.description?.trim()
 
   return pageMetadata({
@@ -76,28 +76,24 @@ export default async function RouteDetailPage({ params }: PageProps) {
   const distanceKm = route.distanceKm ? Number(route.distanceKm) : null
   const estimatedHours = route.estimatedHours ? Number(route.estimatedHours) : null
 
-  const cheapestFare = fares.reduce<number | null>((min, f) => {
-    if (f.oneWayFare == null) return min
-    return min == null ? f.oneWayFare : Math.min(min, f.oneWayFare)
-  }, null)
-
   const content = generateRouteContent({
     originCity: o.name, destinationCity: d.name, distanceKm,
-    vehicles: fares.map(f => ({ name: f.vehicleName, oneWayFare: f.oneWayFare })),
+    vehicles: fares.map(f => ({ name: f.vehicleName })),
     slug: route.slug,
   })
 
   const routeDesc = route.description || content.routeDescription
-  const routeFares = fares.map((f) => ({
-    vehicleName: f.vehicleName,
-    oneWayFare: f.oneWayFare != null ? Number(f.oneWayFare) : null,
-  }))
+
+  // Default vehicle for the hero WhatsApp CTA (first available)
+  const defaultFare = fares[0] ?? null
   const waMsg = buildWAUrl(
     buildRouteBookingMessage({
       pickupCity: o.name,
       dropCity: d.name,
       distanceKm,
-      fares: routeFares,
+      selectedVehicle: defaultFare?.vehicleName ?? null,
+      minimumFare: defaultFare?.minimumFare ?? null,
+      maximumFare: defaultFare?.maximumFare ?? null,
       source: 'Routes Page',
     }),
     WA,
@@ -150,27 +146,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
                   </span>
                 </div>
               </div>
-
-              {/* Fare box */}
-              {cheapestFare != null && (
-                <div style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '20px 24px', minWidth: 220 }}>
-                  <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px' }}>Starting fare</p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 2, color: '#ffffff', fontWeight: 700, fontSize: 30, marginBottom: 16 }}>
-                    <IndianRupee size={22} />
-                    {cheapestFare.toLocaleString('en-IN')}
-                  </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <a href={`tel:${PHONE.replace(/\s/g, '')}`}
-                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#ffffff', color: '#0a1628', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
-                      <Phone size={14} /> Call
-                    </a>
-                    <a href={waMsg} target="_blank" rel="noopener noreferrer"
-                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#22c55e', color: '#ffffff', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
-                      <MessageCircle size={14} /> WhatsApp
-                    </a>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
@@ -179,17 +154,17 @@ export default async function RouteDetailPage({ params }: PageProps) {
         <div style={{ background: '#f8fafc', minHeight: '60vh' }}>
           <div style={{ maxWidth: 960, margin: '0 auto', padding: '40px 24px' }}>
 
-            {/* ── VEHICLE PRICING ─────────────────────────────────────────── */}
+            {/* ── VEHICLE OPTIONS ─────────────────────────────────────────── */}
             {fares.length > 0 && (
               <section style={{ background: '#ffffff', borderRadius: 12, border: '1px solid #e2e8f0', overflow: 'hidden', marginBottom: 28 }}>
                 <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9' }}>
-                  <h2 style={{ fontSize: 16, fontWeight: 600, color: '#0f172a', margin: 0 }}>Vehicle Options &amp; Pricing</h2>
+                  <h2 style={{ fontSize: 16, fontWeight: 600, color: '#0f172a', margin: 0 }}>Vehicle Options</h2>
                 </div>
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                     <thead>
                       <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                        {['Vehicle', 'Passengers', 'One-Way Fare', ''].map(h => (
+                        {['Vehicle', 'Passengers', ''].map(h => (
                           <th key={h} style={{ padding: '11px 20px', textAlign: 'left', fontSize: 11, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
                         ))}
                       </tr>
@@ -204,19 +179,14 @@ export default async function RouteDetailPage({ params }: PageProps) {
                               {capacityFor(fare.vehicleName)}
                             </span>
                           </td>
-                          <td style={{ padding: '16px 20px' }}>
-                            {fare.oneWayFare != null
-                              ? <span style={{ fontWeight: 700, fontSize: 16, color: '#0f172a' }}>₹{fare.oneWayFare.toLocaleString('en-IN')}</span>
-                              : <span style={{ color: '#94a3b8', fontSize: 12 }}>Call for fare</span>}
-                          </td>
                           <td style={{ padding: '16px 20px', textAlign: 'right' }}>
                             <a href={buildWAUrl(buildRouteBookingMessage({
                               pickupCity: o.name,
                               dropCity: d.name,
                               distanceKm,
-                              fares: routeFares,
                               selectedVehicle: fare.vehicleName,
-                              selectedFare: fare.oneWayFare != null ? Number(fare.oneWayFare) : null,
+                              minimumFare: fare.minimumFare,
+                              maximumFare: fare.maximumFare,
                               source: 'Routes Page',
                             }), WA)}
                               target="_blank" rel="noopener noreferrer"
@@ -248,7 +218,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
                       ...(distanceKm ? [{ label: 'Distance', value: `${distanceKm} km` }] : []),
                       ...(estimatedHours ? [{ label: 'Duration', value: `~${estimatedHours} hrs` }] : []),
                       { label: 'Trip Type', value: 'One Way', green: true },
-                      ...(cheapestFare ? [{ label: 'Fare from', value: `₹${cheapestFare.toLocaleString('en-IN')}`, bold: true }] : []),
                     ].map((row, i, arr) => (
                       <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i < arr.length - 1 ? '1px solid #f1f5f9' : 'none' }}>
                         <span style={{ fontSize: 13, color: '#64748b' }}>{row.label}</span>
@@ -379,7 +348,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
                   </h2>
                   <p style={{ fontSize: 13, color: '#94a3b8', margin: 0 }}>
                     Fixed price · Verified driver · Instant confirmation
-                    {cheapestFare ? ` · From ₹${cheapestFare.toLocaleString('en-IN')}` : ''}
                   </p>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -432,9 +400,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
               description: routeDesc,
               url: `/routes/${route.slug}`,
               areaServed: [o.name, d.name],
-              offers: routeFares
-                .filter((f) => f.oneWayFare != null)
-                .map((f) => ({ name: `${f.vehicleName} — one way`, price: f.oneWayFare })),
             }),
           ),
         }}

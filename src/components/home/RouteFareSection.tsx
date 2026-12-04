@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import { ArrowLeftRight, Search, MapPin, Navigation, ArrowRight, IndianRupee } from 'lucide-react'
+import { ArrowLeftRight, Search, MapPin, Navigation, ArrowRight } from 'lucide-react'
 import { buildWAUrl, buildRouteBookingMessage } from '@/lib/whatsapp'
 
 interface City {
@@ -38,15 +38,6 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
   const [loading, setLoading] = useState(false)
   const [searched, setSearched] = useState(initialRoutes.length > 0)
 
-  // Collect all unique vehicle names from all routes
-  const vehicleNames = Array.from(
-    new Set(
-      initialRoutes.flatMap((r) => r.priceOverrides.map((p) => p.vehicle.name))
-    )
-  ).slice(0, 3) // Show at most 3 vehicle columns
-
-  const [displayVehicles, setDisplayVehicles] = useState<string[]>(vehicleNames)
-
   const handleSearch = useCallback(async () => {
     setLoading(true)
     setSearched(true)
@@ -59,29 +50,17 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
       const data = await res.json()
       const found: RouteResult[] = data.routes ?? []
       setRoutes(found)
-
-      // Update vehicle columns from results
-      const names = Array.from(
-        new Set(found.flatMap((r) => r.priceOverrides.map((p) => p.vehicle.name)))
-      ).slice(0, 3)
-      setDisplayVehicles(names.length > 0 ? names : vehicleNames)
     } catch {
       // silently fail
     } finally {
       setLoading(false)
     }
-  }, [originId, destId, vehicleNames])
+  }, [originId, destId])
 
   const handleSwap = () => {
     const tmp = originId
     setOriginId(destId)
     setDestId(tmp)
-  }
-
-  const getFare = (route: RouteResult, vehicleName: string) => {
-    const match = route.priceOverrides.find((p) => p.vehicle.name === vehicleName)
-    if (!match) return null
-    return Number(match.oneWayFare)
   }
 
   const buildBookingUrl = (route: RouteResult) =>
@@ -90,11 +69,7 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
         pickupCity: route.originCity.name,
         dropCity: route.destinationCity.name,
         distanceKm: route.distanceKm != null ? Number(route.distanceKm) : null,
-        fares: route.priceOverrides.map((p) => ({
-          vehicleName: p.vehicle.name,
-          oneWayFare: p.oneWayFare != null ? Number(p.oneWayFare) : null,
-        })),
-        source: 'Homepage Route & Fare Search',
+        source: 'Homepage Route Search',
       }),
     )
 
@@ -106,7 +81,7 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
           <span className="section-overline">EXPLORE BEST ROUTES</span>
           <h2 className="text-[#10264A] mt-2 mb-4">
             Popular Routes &amp;{' '}
-            <span className="text-[#08A9EE]">Travel Fares</span>
+            <span className="text-[#08A9EE]">Cab Services</span>
           </h2>
           <p
             style={{
@@ -118,8 +93,8 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
               lineHeight: '1.75',
             }}
           >
-            Find the best routes across India and beyond. Transparent pricing with
-            well-maintained vehicles and comfortable services for every destination.
+            Find the best routes across India and beyond. Well-maintained vehicles
+            and comfortable services for every destination.
           </p>
         </div>
 
@@ -210,11 +185,6 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
                   <tr className="bg-[#10264A] text-white">
                     <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide">Route</th>
                     <th className="text-center px-4 py-3 font-semibold text-xs uppercase tracking-wide">Distance</th>
-                    {displayVehicles.map((v) => (
-                      <th key={v} className="text-center px-4 py-3 font-semibold text-xs uppercase tracking-wide">
-                        {v.split(' ')[0]}
-                      </th>
-                    ))}
                     <th className="text-center px-4 py-3 font-semibold text-xs uppercase tracking-wide">Action</th>
                   </tr>
                 </thead>
@@ -240,21 +210,6 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
                       <td className="px-4 py-3 text-center text-gray-500">
                         {route.distanceKm ? `${Number(route.distanceKm)} km` : '—'}
                       </td>
-                      {displayVehicles.map((v) => {
-                        const fare = getFare(route, v)
-                        return (
-                          <td key={v} className="px-4 py-3 text-center">
-                            {fare !== null ? (
-                              <span className="font-semibold text-[#10264A] flex items-center justify-center gap-0.5">
-                                <IndianRupee className="w-3 h-3" />
-                                {fare.toLocaleString('en-IN')}
-                              </span>
-                            ) : (
-                              <span className="text-xs text-gray-400">Contact for Price</span>
-                            )}
-                          </td>
-                        )
-                      })}
                       <td className="px-4 py-3 text-center">
                         <a
                           href={buildBookingUrl(route)}
@@ -274,7 +229,7 @@ export default function RouteFareSection({ initialRoutes, allCities, defaultOrig
 
             <div className="px-4 py-3 border-t border-gray-100 flex items-center justify-between">
               <p className="text-xs text-gray-400">
-                Fares are indicative. Final fare confirmed by our team. Toll & night charges extra.
+                Final fare confirmed by our team. Toll &amp; night charges extra.
               </p>
               <Link
                 href="/routes"

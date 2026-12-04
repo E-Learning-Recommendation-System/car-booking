@@ -19,7 +19,6 @@ export async function GET(request: NextRequest) {
       label: string
       detail: string
       href: string
-      fare?: number | null
     }> = []
 
     if (pair) {
@@ -32,27 +31,19 @@ export async function GET(request: NextRequest) {
         select: {
           slug: true,
           distanceKm: true,
-          priceOverrides: {
-            where: { isActive: true },
-            orderBy: { oneWayFare: 'asc' },
-            take: 1,
-            select: { oneWayFare: true },
-          },
         },
       })
 
       if (route) {
-        const fare = route.priceOverrides[0]?.oneWayFare ?? null
         const distance = route.distanceKm ? `${Math.round(route.distanceKm)} km` : null
         suggestions.push({
           type: 'route',
           label: `${pair.origin.city.name} to ${pair.destination.city.name}`,
           detail: [
             distance,
-            fare != null ? `fares from ₹${Math.round(fare).toLocaleString('en-IN')}` : 'View route details',
+            'View route details',
           ].filter(Boolean).join(' · '),
           href: `/routes/${route.slug}`,
-          fare: fare == null ? null : Number(fare),
         })
       }
 

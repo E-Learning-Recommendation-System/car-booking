@@ -144,42 +144,57 @@ export interface RouteBookingData {
   fares?: RouteFareItem[]
   selectedVehicle?: string | null
   selectedFare?: number | null
+  /** Minimum Fare = Total Distance × Selected Car Per KM Rate */
+  minimumFare?: number | null
+  /** Maximum Fare = Minimum Fare + Applicable Extra Charge */
+  maximumFare?: number | null
   source?: string
 }
 
 export function buildRouteBookingMessage(d: RouteBookingData): string {
-  const allFares = (d.fares ?? []).filter(
-    (f) => f.vehicleName && f.oneWayFare != null,
-  )
   const hasSelection = !!d.selectedVehicle?.trim()
 
-  // When a vehicle is selected, never mix prices — show only its fare row.
-  const applicableFares = hasSelection
-    ? allFares.filter((f) => f.vehicleName === d.selectedVehicle)
-    : allFares
+  // Determine the selected car name to display.
+  const selectedCar = hasSelection ? d.selectedVehicle!.trim() : null
 
-  const fareLines = applicableFares.map((f) =>
-    bullet(f.vehicleName, fmtRupees(f.oneWayFare)),
-  )
+  // Determine the fare range to display.
+  // Prefer explicit min/max; otherwise fall back to selectedFare as both bounds.
+  let minFare: number | null = null
+  let maxFare: number | null = null
+  if (d.minimumFare != null) {
+    minFare = Number(d.minimumFare)
+    maxFare = d.maximumFare != null ? Number(d.maximumFare) : minFare
+  } else if (d.selectedFare != null) {
+    minFare = Number(d.selectedFare)
+    maxFare = minFare
+  }
 
-  return join([
+  const distanceLine = d.distanceKm != null ? `${d.distanceKm} KM` : null
+
+  const priceRangeLine =
+    minFare != null && maxFare != null
+      ? `${fmtRupees(minFare)} – ${fmtRupees(maxFare)}`
+      : null
+
+  return [
     '*WEBSITE INQUIRY*',
-    '*Route Booking Request*',
-    'Hello! I want to book a taxi for this route.',
-    section('ROUTE DETAILS', [
-      bullet('Pickup City', d.pickupCity),
-      bullet('Drop City', d.dropCity),
-      bullet('Total Distance', d.distanceKm != null ? `${d.distanceKm} KM` : null),
-    ]),
-    fareLines.length > 0 ? `*• AVAILABLE FARES*\n\n${fareLines.join('\n')}` : '',
-    section('SELECTED VEHICLE', [
-      bullet('Vehicle', d.selectedVehicle || 'Not Selected'),
-      bullet('Selected Fare', hasSelection ? fmtRupees(d.selectedFare) ?? 'Not Selected' : 'Not Selected'),
-    ]),
-    'Please confirm availability and booking details.',
-    `Inquiry Source: ${d.source || 'Routes Page'}`,
-    WEBSITE_LINE,
-  ])
+    '',
+    'Hello, I want to enquire about a cab booking.',
+    '',
+    `Pickup: ${d.pickupCity}`,
+    '',
+    `Destination: ${d.dropCity ?? ''}`,
+    '',
+    distanceLine ? `Distance: ${distanceLine}` : '',
+    '',
+    selectedCar ? `Selected Car: ${selectedCar}` : '',
+    '',
+    priceRangeLine ? `Estimated Price Range: ${priceRangeLine}` : '',
+    '',
+    'Extra Charges (Toll, Parking & Tax) – Not Included in Fare',
+    '',
+    'Please confirm the final booking price.',
+  ].join('\n')
 }
 
 /* ── 3. Vehicle card booking ─────────────────────────────────────────────── */

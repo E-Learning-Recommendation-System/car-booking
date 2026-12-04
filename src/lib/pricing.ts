@@ -5,19 +5,72 @@ function toNum(d: unknown): number | null {
   return Number(String(d))
 }
 
+/* ──────────────────────────────────────────────────────────────────────────
+ * DISTANCE-WISE EXTRA CHARGE SLABS
+ * ──────────────────────────────────────────────────────────────────────────
+ * Below 100 KM  → ₹0 extra charge
+ * From 100 KM   → apply the applicable slab
+ * Between slabs → use the NEXT (higher) applicable slab
+ * ────────────────────────────────────────────────────────────────────────── */
+export const EXTRA_CHARGE_SLABS: { km: number; charge: number }[] = [
+  { km: 100, charge: 1000 },
+  { km: 125, charge: 1500 },
+  { km: 150, charge: 2000 },
+  { km: 200, charge: 2500 },
+  { km: 250, charge: 2700 },
+  { km: 300, charge: 3000 },
+  { km: 350, charge: 3300 },
+  { km: 400, charge: 3600 },
+  { km: 450, charge: 4000 },
+  { km: 500, charge: 4500 },
+  { km: 550, charge: 5000 },
+  { km: 600, charge: 6000 },
+  { km: 700, charge: 6500 },
+  { km: 800, charge: 7000 },
+  { km: 900, charge: 8000 },
+  { km: 1000, charge: 9000 },
+  { km: 1100, charge: 10000 },
+]
+
+/**
+ * Returns the applicable extra charge for a given distance.
+ * - Below 100 KM → ₹0
+ * - Otherwise    → the charge of the first slab whose KM >= distance
+ *                  (i.e. the next higher slab for in-between distances)
+ * - Beyond 1100 KM → the highest slab (₹10,000)
+ */
+export function getExtraCharge(distanceKm: number): number {
+  if (!Number.isFinite(distanceKm) || distanceKm < 100) return 0
+  for (const slab of EXTRA_CHARGE_SLABS) {
+    if (distanceKm <= slab.km) return slab.charge
+  }
+  return EXTRA_CHARGE_SLABS[EXTRA_CHARGE_SLABS.length - 1].charge
+}
+
 export interface FareEstimate {
   vehicleId: number
   vehicleName: string
-  oneWayFare: number | null
-  roundTripFare: number | null
-  source: 'route-override' | 'calculated' | 'unknown'
+  perKmRate: number
+  /** Minimum Fare = Total Distance × Selected Car Per KM Rate */
+  minimumFare: number | null
+  /** Maximum Fare = Minimum Fare + Applicable Extra Charge */
+  maximumFare: number | null
+  /** Distance-wise extra charge (added to minimum fare to get maximum) */
+  extraCharge: number | null
   distanceKm: number | null
 }
 
+/**
+ * Calculates the fare range for every active vehicle on a given route.
+ *
+ * Formula:
+ *   Minimum Fare = distanceKm × vehicle.perKmRate
+ *   Extra Charge = getExtraCharge(distanceKm)
+ *   Maximum Fare = Minimum Fare + Extra Charge
+ */
 export async function getFareEstimates(routeId: number): Promise<FareEstimate[]> {
   const route = await prisma.route.findUnique({
     where: { id: routeId },
-    include: { priceOverrides: true },
   })
   if (!route) return []
 
@@ -29,33 +82,19 @@ export async function getFareEstimates(routeId: number): Promise<FareEstimate[]>
   const distanceKm = toNum(route.distanceKm)
 
   return vehicles.map((vehicle) => {
-    const override = route.priceOverrides.find((p) => p.vehicleId === vehicle.id)
+    const perKmRate = toNum(vehicle.perKmRate) ?? 0
 
-    if (override) {
+    if (distanceKm !== null && distanceKm > 0) {
+      const minimumFare = Math.ceil(distanceKm * perKmRate)
+      const extraCharge = getExtraCharge(distanceKm)
+      const maximumFare = minimumFare + extraCharge
       return {
         vehicleId: vehicle.id,
         vehicleName: vehicle.name,
-        oneWayFare: toNum(override.oneWayFare),
-        roundTripFare: toNum(override.roundTrip),
-        source: 'route-override' as const,
-        distanceKm,
-      }
-    }
-
-    if (distanceKm !== null) {
-      const perKmRate = toNum(vehicle.perKmRate)!
-      const minimumFare = toNum(vehicle.minimumFare)!
-      const minimumBillableKm = toNum(vehicle.minimumBillableKm)
-      const billableKm =
-        minimumBillableKm ? Math.max(distanceKm, minimumBillableKm) : distanceKm
-      const calculated = Math.max(billableKm * perKmRate, minimumFare)
-      const multiplier = toNum(vehicle.roundTripRateMultiplier) ?? 1.9
-      return {
-        vehicleId: vehicle.id,
-        vehicleName: vehicle.name,
-        oneWayFare: Math.ceil(calculated),
-        roundTripFare: Math.ceil(calculated * multiplier),
-        source: 'calculated' as const,
+        perKmRate,
+        minimumFare,
+        maximumFare,
+        extraCharge,
         distanceKm,
       }
     }
@@ -63,9 +102,10 @@ export async function getFareEstimates(routeId: number): Promise<FareEstimate[]>
     return {
       vehicleId: vehicle.id,
       vehicleName: vehicle.name,
-      oneWayFare: null,
-      roundTripFare: null,
-      source: 'unknown' as const,
+      perKmRate,
+      minimumFare: null,
+      maximumFare: null,
+      extraCharge: null,
       distanceKm: null,
     }
   })

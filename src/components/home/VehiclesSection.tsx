@@ -10,8 +10,6 @@ interface Vehicle {
   imageUrl: string | null
   passengerCapacity: number
   luggageCapacity: number
-  perKmRate: unknown
-  minimumFare: unknown
 }
 
 interface Props {
@@ -49,8 +47,6 @@ export default function VehiclesSection({ vehicles }: Props) {
                 imageUrl={v.imageUrl}
                 passengerCapacity={v.passengerCapacity}
                 luggageCapacity={v.luggageCapacity}
-                perKmRate={v.perKmRate as string}
-                minimumFare={v.minimumFare as string}
               />
             ))}
           </div>

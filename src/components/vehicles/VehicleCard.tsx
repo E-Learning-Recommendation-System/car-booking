@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Users, Briefcase, IndianRupee } from 'lucide-react'
+import { Users, Briefcase } from 'lucide-react'
 
 interface VehicleCardProps {
   name: string
@@ -7,13 +7,11 @@ interface VehicleCardProps {
   imageUrl?: string | null
   passengerCapacity: number
   luggageCapacity: number
-  perKmRate: string | number
-  minimumFare: string | number
 }
 
 export default function VehicleCard({
   name, description, imageUrl, passengerCapacity,
-  luggageCapacity, perKmRate, minimumFare,
+  luggageCapacity,
 }: VehicleCardProps) {
   return (
     <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100 group">
@@ -48,14 +46,7 @@ export default function VehicleCard({
             {luggageCapacity} Bags
           </span>
         </div>
-        <div className="border-t border-gray-100 pt-3 flex justify-between items-center">
-          <div>
-            <div className="flex items-center gap-0.5 text-[#0a1628] font-semibold">
-              <IndianRupee className="w-4 h-4" />
-              <span>{Number(perKmRate).toFixed(0)}/km</span>
-            </div>
-            <div className="text-xs text-gray-500">Min. ₹{Number(minimumFare).toFixed(0)}</div>
-          </div>
+        <div className="border-t border-gray-100 pt-3 flex justify-end items-center">
           <span className="text-xs text-[#0798d4] font-medium bg-[#EAF6FF] px-2 py-1 rounded">
             Enquire for fare
           </span>

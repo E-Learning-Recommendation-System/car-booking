@@ -10,7 +10,6 @@ interface RouteRow {
   originSlug: string
   destinationName: string
   destinationSlug: string
-  lowestFare: number | null
 }
 
 export default function CityRoutesClient({ routes }: { routes: RouteRow[] }) {
@@ -47,11 +46,6 @@ export default function CityRoutesClient({ routes }: { routes: RouteRow[] }) {
 
           {/* Right */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, marginLeft: 12 }}>
-            {route.lowestFare != null && (
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
-                ₹{route.lowestFare.toLocaleString('en-IN')}
-              </span>
-            )}
             <ChevronRight size={15} style={{ color: '#cbd5e1' }} />
           </div>
         </Link>

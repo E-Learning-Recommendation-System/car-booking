@@ -8,7 +8,7 @@ export interface RouteContentInput {
   originCity: string
   destinationCity: string
   distanceKm: number | null
-  vehicles: Array<{ name: string; oneWayFare: number | null }>
+  vehicles: Array<{ name: string }>
   slug: string
 }
 
@@ -34,34 +34,29 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   const { originCity: o, destinationCity: d, distanceKm, vehicles } = input
   const seed = hashStr(`${o}::${d}`)
 
-  const cheapest = vehicles
-    .map(v => v.oneWayFare).filter((f): f is number => f !== null)
-    .sort((a, b) => a - b)[0] ?? null
-
   const vehicleNames = vehicles.length > 0 ? vehicles.map(v => v.name) : ['Sedan', 'SUV']
   const vList = vehicleNames.join(', ')
   const km = distanceKm ? `${distanceKm} km` : 'the route'
-  const fareFrom = cheapest ? `₹${cheapest.toLocaleString('en-IN')}` : 'competitive rates'
   const ph = '+91 97230 97832'
 
   // ── SEO Title — 6 variants, each route gets one deterministically ─────────
   const seoTitle = pick([
-    `${o} to ${d} Taxi Fare & Cab Booking | Radhe Krishna Cab`,
-    `Book One Way Taxi ${o} to ${d} — Fixed Fare | Radhe Krishna Cab`,
+    `${o} to ${d} Taxi & Cab Booking | Radhe Krishna Cab`,
+    `Book One Way Taxi ${o} to ${d} | Radhe Krishna Cab`,
     `${o} to ${d} Cab Service — ${km} | Radhe Krishna Cab`,
     `Affordable ${o} to ${d} Taxi | Verified Drivers | Radhe Krishna Cab`,
-    `${o} to ${d} One Way Cab — Starting ${fareFrom} | Radhe Krishna Cab`,
-    `${d} Taxi from ${o} — Best Price Guaranteed | Radhe Krishna Cab`,
+    `${o} to ${d} One Way Cab | Radhe Krishna Cab`,
+    `${d} Taxi from ${o} | Best Service Guaranteed | Radhe Krishna Cab`,
   ], seed)
 
   // ── SEO Description — 6 variants ─────────────────────────────────────────
   const seoDescription = pick([
-    `Book a safe, comfortable one-way taxi from ${o} to ${d}. Approx. ${km}. Starting ${fareFrom}. Choose from ${vList}. No hidden charges, 24/7 support. Radhe Krishna Cab.`,
-    `Travelling from ${o} to ${d}? Get a fixed-fare cab starting ${fareFrom} for ${km}. AC vehicles: ${vList}. Instant booking. Call ${ph}.`,
-    `${o} to ${d} outstation cab — ${km}, starting ${fareFrom}. Sedan, SUV & Premium options. Transparent pricing, verified drivers. Book now with Radhe Krishna Cab.`,
-    `Need a cab from ${o} to ${d}? Distance: ${km}. Fares from ${fareFrom}. Vehicles: ${vList}. One-way fare only — no return charges. Radhe Krishna Cab Gujarat.`,
-    `Radhe Krishna Cab offers reliable ${o} to ${d} taxi at fixed fares starting ${fareFrom}. ${km} covered in comfort. Vehicles: ${vList}. Book online or call ${ph}.`,
-    `Cheap ${o} to ${d} taxi starting ${fareFrom} for ${km}. Choose ${vList}. No surge pricing. Professional drivers. 24/7 bookings — Radhe Krishna Cab.`,
+    `Book a safe, comfortable one-way taxi from ${o} to ${d}. Approx. ${km}. Choose from ${vList}. No hidden charges, 24/7 support. Radhe Krishna Cab.`,
+    `Travelling from ${o} to ${d}? Get a fixed-fare cab for ${km}. AC vehicles: ${vList}. Instant booking. Call ${ph}.`,
+    `${o} to ${d} outstation cab — ${km}. Sedan, SUV & Premium options. Transparent pricing, verified drivers. Book now with Radhe Krishna Cab.`,
+    `Need a cab from ${o} to ${d}? Distance: ${km}. Vehicles: ${vList}. One-way fare only — no return charges. Radhe Krishna Cab Gujarat.`,
+    `Radhe Krishna Cab offers reliable ${o} to ${d} taxi at fixed fares. ${km} covered in comfort. Vehicles: ${vList}. Book online or call ${ph}.`,
+    `Affordable ${o} to ${d} taxi for ${km}. Choose ${vList}. No surge pricing. Professional drivers. 24/7 bookings — Radhe Krishna Cab.`,
   ], seed + 1)
 
   // ── SEO Keywords ──────────────────────────────────────────────────────────
@@ -94,7 +89,7 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   const bodies = [
     `Radhe Krishna Cab makes it simple. We offer a dedicated one-way taxi service covering approximately ${km}, with AC vehicles, professional drivers, and fixed pricing — so there are no surprises at the end of your trip.`,
     `With Radhe Krishna Cab, you get a confirmed vehicle, a verified driver, and a fixed one-way fare. You pay only for the distance from ${o} to ${d} — no return leg, no hidden costs.`,
-    `Our one-way cab service on this route ensures you travel in comfort with an AC vehicle of your choice. Fixed fares start at ${fareFrom}, and all pricing is disclosed upfront before you book.`,
+    `Our one-way cab service on this route ensures you travel in comfort with an AC vehicle of your choice. All pricing is disclosed upfront before you book.`,
     `Radhe Krishna Cab connects both cities with reliable, on-time service. Choose from ${vList}, confirm your fare upfront, and travel without worrying about meter-based billing or surge pricing.`,
     `We cover this route daily, with vehicles cleaned and serviced before each trip. Your driver is familiar with the roads and will ensure you reach ${d} safely and on schedule.`,
     `Our fleet for the ${o}–${d} route includes ${vList}. Every journey comes with a fixed price, an experienced driver, and 24/7 phone support — so you're always in safe hands.`,
@@ -130,9 +125,7 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   const faqItems = [
     {
       q: `What is the one-way taxi fare from ${o} to ${d}?`,
-      a: cheapest
-        ? `The starting one-way fare is ${fareFrom} for a ${vehicleNames[0]}. Larger vehicles like ${vehicleNames.slice(1).join(', ')} have higher fares. All fares are fixed — no surge pricing on this route.`
-        : `Please call ${ph} or send a WhatsApp message for the current fare from ${o} to ${d}.`,
+      a: `Please call ${ph} or send a WhatsApp message for the current fare from ${o} to ${d}. Our team shares the exact fare after confirming your pickup, vehicle choice and travel date.`,
     },
     {
       q: `How many kilometres is the ${o} to ${d} road trip?`,
@@ -161,7 +154,6 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   // ── Highlights — short bullet points for schema / UI ──────────────────────
   const highlights = [
     `${km} one-way taxi`,
-    `Starting at ${fareFrom}`,
     `${vehicleNames.length} vehicle option${vehicleNames.length > 1 ? 's' : ''}`,
     'Fixed price — no surge',
     '24/7 booking support',
