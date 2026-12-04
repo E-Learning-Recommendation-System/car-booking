@@ -135,6 +135,7 @@ export function buildHomeBookingMessage(d: HomeBookingData): string {
 export interface RouteFareItem {
   vehicleName: string
   oneWayFare?: number | null
+  maxFare?: number | null
 }
 
 export interface RouteBookingData {
@@ -144,42 +145,74 @@ export interface RouteBookingData {
   fares?: RouteFareItem[]
   selectedVehicle?: string | null
   selectedFare?: number | null
+  selectedMaxFare?: number | null
   source?: string
 }
 
+/**
+ * Fixed WhatsApp message format for all Route booking inquiries.
+ * Shows ONLY the final estimated price range (min – max).
+ * Never shows basic fare, extra charge, or any breakdown separately.
+ */
 export function buildRouteBookingMessage(d: RouteBookingData): string {
-  const allFares = (d.fares ?? []).filter(
-    (f) => f.vehicleName && f.oneWayFare != null,
-  )
   const hasSelection = !!d.selectedVehicle?.trim()
 
-  // When a vehicle is selected, never mix prices — show only its fare row.
-  const applicableFares = hasSelection
-    ? allFares.filter((f) => f.vehicleName === d.selectedVehicle)
-    : allFares
+  // Determine the fare range to show
+  let minFare: number | null = null
+  let maxFare: number | null = null
+  let carName: string | null = null
 
-  const fareLines = applicableFares.map((f) =>
-    bullet(f.vehicleName, fmtRupees(f.oneWayFare)),
+  if (hasSelection) {
+    // A specific vehicle was chosen
+    carName = d.selectedVehicle ?? null
+    minFare = d.selectedFare ?? null
+    maxFare = d.selectedMaxFare ?? null
+
+    // Fallback: look up from fares array if direct values not supplied
+    if (minFare == null && d.fares) {
+      const match = d.fares.find(f => f.vehicleName === d.selectedVehicle)
+      if (match) {
+        minFare = match.oneWayFare ?? null
+        maxFare = match.maxFare ?? null
+      }
+    }
+  } else if (d.fares && d.fares.length > 0) {
+    // No vehicle selected — show cheapest vehicle's range
+    const withFares = d.fares.filter(f => f.oneWayFare != null)
+    if (withFares.length > 0) {
+      const cheapest = withFares.reduce((a, b) =>
+        (a.oneWayFare ?? Infinity) <= (b.oneWayFare ?? Infinity) ? a : b
+      )
+      carName = cheapest.vehicleName
+      minFare = cheapest.oneWayFare ?? null
+      maxFare = cheapest.maxFare ?? null
+    }
+  }
+
+  const fareRange = (minFare != null && maxFare != null)
+    ? `₹${minFare.toLocaleString('en-IN')} – ₹${maxFare.toLocaleString('en-IN')}`
+    : null
+
+  const lines: string[] = [
+    '*website inquiry*',
+    '',
+    'Hello, I want to enquire about a cab booking.',
+    '',
+  ]
+
+  if (d.pickupCity) lines.push(`Pickup: ${d.pickupCity}`, '')
+  if (d.dropCity)   lines.push(`Destination: ${d.dropCity}`, '')
+  if (d.distanceKm != null) lines.push(`Distance: ${d.distanceKm} KM`, '')
+  if (carName)      lines.push(`Selected Car: ${carName}`, '')
+  if (fareRange)    lines.push(`Estimated Price Range: ${fareRange}`, '')
+
+  lines.push(
+    'Extra Charges (Toll, Parking & Tax) – Not Included in Fare',
+    '',
+    'Please confirm the final booking price.',
   )
 
-  return join([
-    '*WEBSITE INQUIRY*',
-    '*Route Booking Request*',
-    'Hello! I want to book a taxi for this route.',
-    section('ROUTE DETAILS', [
-      bullet('Pickup City', d.pickupCity),
-      bullet('Drop City', d.dropCity),
-      bullet('Total Distance', d.distanceKm != null ? `${d.distanceKm} KM` : null),
-    ]),
-    fareLines.length > 0 ? `*• AVAILABLE FARES*\n\n${fareLines.join('\n')}` : '',
-    section('SELECTED VEHICLE', [
-      bullet('Vehicle', d.selectedVehicle || 'Not Selected'),
-      bullet('Selected Fare', hasSelection ? fmtRupees(d.selectedFare) ?? 'Not Selected' : 'Not Selected'),
-    ]),
-    'Please confirm availability and booking details.',
-    `Inquiry Source: ${d.source || 'Routes Page'}`,
-    WEBSITE_LINE,
-  ])
+  return lines.join('\n').trim()
 }
 
 /* ── 3. Vehicle card booking ─────────────────────────────────────────────── */
