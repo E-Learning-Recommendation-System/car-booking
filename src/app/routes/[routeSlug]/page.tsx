@@ -5,8 +5,8 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import {
-  MapPin, Clock, ArrowRight, Phone,
-  MessageCircle, ChevronRight, CheckCircle, Navigation,
+  MapPin, Clock, IndianRupee, ArrowRight, Phone,
+  MessageCircle, ChevronRight, Users, CheckCircle, Navigation,
 } from 'lucide-react'
 import { getRouteBySlug, getRoutesByOriginCity } from '@/lib/services/route-service'
 import { getFareEstimates } from '@/lib/pricing'
@@ -76,6 +76,11 @@ export default async function RouteDetailPage({ params }: PageProps) {
   const distanceKm = route.distanceKm ? Number(route.distanceKm) : null
   const estimatedHours = route.estimatedHours ? Number(route.estimatedHours) : null
 
+  const cheapestFare = fares.reduce<number | null>((min, f) => {
+    if (f.oneWayFare == null) return min
+    return min == null ? f.oneWayFare : Math.min(min, f.oneWayFare)
+  }, null)
+
   const content = generateRouteContent({
     originCity: o.name, destinationCity: d.name, distanceKm,
     vehicles: fares.map(f => ({ name: f.vehicleName, oneWayFare: f.oneWayFare })),
@@ -83,18 +88,16 @@ export default async function RouteDetailPage({ params }: PageProps) {
   })
 
   const routeDesc = route.description || content.routeDescription
-
-  // Build WhatsApp message with fare range (internally calculated, not shown on page)
+  const routeFares = fares.map((f) => ({
+    vehicleName: f.vehicleName,
+    oneWayFare: f.oneWayFare != null ? Number(f.oneWayFare) : null,
+  }))
   const waMsg = buildWAUrl(
     buildRouteBookingMessage({
       pickupCity: o.name,
       dropCity: d.name,
       distanceKm,
-      fares: fares.map(f => ({
-        vehicleName: f.vehicleName,
-        oneWayFare: f.oneWayFare,
-        maxFare: f.maxFare,
-      })),
+      fares: routeFares,
       source: 'Routes Page',
     }),
     WA,
@@ -148,20 +151,26 @@ export default async function RouteDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              {/* Book on WhatsApp button */}
-              <div style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '20px 24px', minWidth: 220 }}>
-                <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 16px' }}>Enquire for fare & availability</p>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <a href={`tel:${PHONE.replace(/\s/g, '')}`}
-                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#ffffff', color: '#0a1628', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
-                    <Phone size={14} /> Call
-                  </a>
-                  <a href={waMsg} target="_blank" rel="noopener noreferrer"
-                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#22c55e', color: '#ffffff', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
-                    <MessageCircle size={14} /> WhatsApp
-                  </a>
+              {/* Fare box */}
+              {cheapestFare != null && (
+                <div style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '20px 24px', minWidth: 220 }}>
+                  <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px' }}>Starting fare</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 2, color: '#ffffff', fontWeight: 700, fontSize: 30, marginBottom: 16 }}>
+                    <IndianRupee size={22} />
+                    {cheapestFare.toLocaleString('en-IN')}
+                  </div>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <a href={`tel:${PHONE.replace(/\s/g, '')}`}
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#ffffff', color: '#0a1628', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
+                      <Phone size={14} /> Call
+                    </a>
+                    <a href={waMsg} target="_blank" rel="noopener noreferrer"
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#22c55e', color: '#ffffff', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
+                      <MessageCircle size={14} /> WhatsApp
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
