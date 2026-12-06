@@ -146,6 +146,30 @@ export default async function RouteDetailPage({ params }: PageProps) {
                   </span>
                 </div>
               </div>
+
+              {/* Fare box */}
+              {fares.some(f => f.minimumFare != null) && (
+                <div style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '20px 24px', minWidth: 220 }}>
+                  <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 4px' }}>Starting fare</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 2, color: '#ffffff', fontWeight: 700, fontSize: 30, marginBottom: 4 }}>
+                    <IndianRupee size={22} />
+                    {Math.min(...fares.filter(f => f.minimumFare != null).map(f => f.minimumFare as number)).toLocaleString('en-IN')}
+                  </div>
+                  <p style={{ fontSize: 11, color: '#f87171', margin: '0 0 16px', fontWeight: 500 }}>
+                    ⚠ Extra Charges (Toll, Parking &amp; Tax) – Not Included in Fare
+                  </p>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <a href={`tel:${PHONE.replace(/\s/g, '')}`}
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#ffffff', color: '#0a1628', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
+                      <Phone size={14} /> Call
+                    </a>
+                    <a href={waMsg} target="_blank" rel="noopener noreferrer"
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#22c55e', color: '#ffffff', fontWeight: 600, fontSize: 13, padding: '10px 18px', borderRadius: 8, textDecoration: 'none' }}>
+                      <MessageCircle size={14} /> WhatsApp
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
