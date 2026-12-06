@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getSession } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 const UpdateRouteSchema = z.object({
@@ -75,6 +76,12 @@ export async function PATCH(
     include: { originCity: true, destinationCity: true },
   })
 
+  revalidatePath('/')
+  revalidatePath('/routes')
+  revalidatePath(`/routes/${route.slug}`)
+  revalidatePath(`/routes/city/${route.originCity.slug}`)
+  revalidatePath(`/routes/city/${route.destinationCity.slug}`)
+
   return Response.json({ route })
 }
 
@@ -98,5 +105,7 @@ export async function DELETE(
 
   // RoutePrice records cascade-delete via onDelete: Cascade in schema
   await prisma.route.delete({ where: { id: routeId } })
+  revalidatePath('/')
+  revalidatePath('/routes')
   return Response.json({ success: true })
 }

@@ -12,7 +12,7 @@ import { buildWAUrl, buildRouteBookingMessage } from '@/lib/whatsapp'
 import { pageMetadata, jsonLdHtml, breadcrumbJsonLd, serviceJsonLd } from '@/lib/site'
 
 /** Re-generate at most once per 24 h. */
-export const revalidate = 86400
+export const revalidate = 3600
 
 interface PageProps {
   params: Promise<{ citySlug: string }>

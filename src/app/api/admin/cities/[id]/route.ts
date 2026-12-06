@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getSession } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 const UpdateCitySchema = z.object({
@@ -81,6 +82,10 @@ export async function PATCH(
     },
   })
 
+  revalidatePath('/')
+  revalidatePath('/routes')
+  revalidatePath(`/routes/city/${city.slug}`)
+
   return Response.json({ city })
 }
 
@@ -106,5 +111,7 @@ export async function DELETE(
   }
 
   await prisma.city.delete({ where: { id: cityId } })
+  revalidatePath('/')
+  revalidatePath('/routes')
   return Response.json({ success: true })
 }

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getSession } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 const UpdatePricingSchema = z.object({
@@ -49,7 +50,14 @@ export async function PATCH(
       ...(data.otherCharges !== undefined && { otherCharges: data.otherCharges }),
       ...(data.isActive !== undefined && { isActive: data.isActive }),
     },
+    include: { route: { include: { originCity: true, destinationCity: true } } },
   })
+
+  revalidatePath('/')
+  revalidatePath('/routes')
+  revalidatePath(`/routes/${price.route.slug}`)
+  revalidatePath(`/routes/city/${price.route.originCity.slug}`)
+  revalidatePath(`/routes/city/${price.route.destinationCity.slug}`)
 
   return Response.json({ price })
 }
@@ -63,5 +71,7 @@ export async function DELETE(
 
   const { id } = await ctx.params
   await prisma.routePrice.delete({ where: { id: parseInt(id) } })
+  revalidatePath('/')
+  revalidatePath('/routes')
   return Response.json({ success: true })
 }

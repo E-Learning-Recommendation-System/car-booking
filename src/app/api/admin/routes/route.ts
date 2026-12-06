@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { Prisma } from '@prisma/client'
 import { getSession } from '@/lib/auth'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 const RouteSchema = z.object({
@@ -114,6 +115,12 @@ export async function POST(request: NextRequest) {
       destinationCity: true,
     },
   })
+
+  revalidatePath('/')
+  revalidatePath('/routes')
+  revalidatePath(`/routes/${route.slug}`)
+  revalidatePath(`/routes/city/${route.originCity.slug}`)
+  revalidatePath(`/routes/city/${route.destinationCity.slug}`)
 
   return Response.json({ route }, { status: 201 })
 }

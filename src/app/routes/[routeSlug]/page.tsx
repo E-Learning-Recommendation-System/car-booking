@@ -14,8 +14,8 @@ import { generateRouteContent } from '@/lib/content-generator'
 import { buildWAUrl, buildRouteBookingMessage } from '@/lib/whatsapp'
 import { pageMetadata, jsonLdHtml, breadcrumbJsonLd, serviceJsonLd, faqJsonLd } from '@/lib/site'
 
-/** Re-generate at most once per 24 h — route data changes infrequently. */
-export const revalidate = 86400
+/** Re-generate after admin save (on-demand revalidation) or at most once per hour. */
+export const revalidate = 3600
 
 interface PageProps {
   params: Promise<{ routeSlug: string }>
