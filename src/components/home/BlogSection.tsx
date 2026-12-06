@@ -54,6 +54,7 @@ export default async function BlogSection() {
                 title,
                 category: post.showCategory ? post.category : null,
                 source: 'Homepage Blog Section',
+                pageUrl: `/blog/${post.slug}`,
               }),
               whatsappNumber,
             )

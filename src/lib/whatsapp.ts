@@ -267,6 +267,8 @@ export interface BlogInquiryData {
   title: string
   category?: string | null
   source?: string
+  /** Full page path, e.g. /blog/narayan-sarovar-temple */
+  pageUrl?: string | null
 }
 
 export function buildBlogInquiryMessage(d: BlogInquiryData): string {
@@ -282,7 +284,9 @@ export function buildBlogInquiryMessage(d: BlogInquiryData): string {
       'I read your blog and would like to know about taxi services related to this destination.',
       'Please share details and pricing.',
     ]),
-    WEBSITE_LINE,
+    d.pageUrl
+      ? `Page: https://${SITE_DOMAIN}${d.pageUrl}`
+      : WEBSITE_LINE,
   ])
 }
 

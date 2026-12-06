@@ -30,11 +30,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '919723097832'
 
-function buildWhatsAppMsg(post: { title: string; category?: string | null; showCategory?: boolean }): string {
+function buildWhatsAppMsg(post: { title: string; category?: string | null; showCategory?: boolean; slug: string }): string {
   return buildBlogInquiryMessage({
     title: post.title,
     category: post.showCategory ? post.category : null,
     source: 'Blog Page',
+    pageUrl: `/blog/${post.slug}`,
   })
 }
 
