@@ -1,33 +1,45 @@
 /**
- * Update SEO keywords for all routes based on origin-destination combinations
- * Adds: "Origin to Destination Cab Service, Taxi Booking, One Way Cab, Outstation Taxi"
+ * Add 4 new SEO keyword phrases to each route WITHOUT removing existing keywords.
+ * New phrases added: "[Origin] to [Destination] Cab Service/Taxi Booking/One Way Cab/Outstation Taxi"
+ * Existing seoKeywords are preserved — new ones are appended (duplicates skipped).
  * Run: node scripts/update-route-seo-keywords.mjs
  */
 import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
-function generateKeywords(origin, destination) {
+function newPhrases(origin, destination) {
   return [
     `${origin} to ${destination} Cab Service`,
     `${origin} to ${destination} Taxi Booking`,
     `${origin} to ${destination} One Way Cab`,
     `${origin} to ${destination} Outstation Taxi`,
-    `${destination} to ${origin} Cab Service`,
-    `${destination} to ${origin} Taxi Booking`,
-    `${destination} to ${origin} One Way Cab`,
-    `${destination} to ${origin} Outstation Taxi`,
-    `${origin} to ${destination} taxi`,
-    `${origin} ${destination} cab`,
-    `${origin} to ${destination} cab booking`,
-    `${origin} ${destination} one way taxi`,
-  ].join(', ')
+  ]
+}
+
+function mergeKeywords(existing, toAdd) {
+  // Split existing into individual trimmed phrases
+  const existingSet = new Set(
+    (existing || '')
+      .split(',')
+      .map(k => k.trim())
+      .filter(Boolean)
+  )
+
+  // Add new phrases only if not already present
+  for (const phrase of toAdd) {
+    existingSet.add(phrase)
+  }
+
+  return [...existingSet].join(', ')
 }
 
 async function main() {
-  console.log('Loading routes...')
+  console.log('Loading all routes...')
 
   const routes = await prisma.route.findMany({
-    include: {
+    select: {
+      id: true,
+      seoKeywords: true,
       originCity: { select: { name: true } },
       destinationCity: { select: { name: true } },
     },
@@ -37,10 +49,11 @@ async function main() {
     ],
   })
 
-  console.log(`Total routes: ${routes.length}`)
+  console.log(`Total routes found: ${routes.length}`)
+  console.log('Merging and updating SEO keywords...\n')
 
   let updated = 0
-  let skipped = 0
+  let alreadyHad = 0
 
   // Process in batches of 100
   const BATCH = 100
@@ -51,22 +64,31 @@ async function main() {
       batch.map(async (route) => {
         const origin = route.originCity.name
         const dest = route.destinationCity.name
-        const keywords = generateKeywords(origin, dest)
+        const toAdd = newPhrases(origin, dest)
+        const merged = mergeKeywords(route.seoKeywords, toAdd)
+
+        // Only write to DB if something actually changed
+        if (merged === (route.seoKeywords || '').trim()) {
+          alreadyHad++
+          return
+        }
 
         await prisma.route.update({
           where: { id: route.id },
-          data: { seoKeywords: keywords },
+          data: { seoKeywords: merged },
         })
         updated++
       })
     )
 
-    process.stdout.write(`\r  Progress: ${Math.min(i + BATCH, routes.length)}/${routes.length} routes updated`)
+    process.stdout.write(`\r  Progress: ${Math.min(i + BATCH, routes.length)}/${routes.length} routes processed`)
   }
 
   console.log(`\n\n✅ Done!`)
-  console.log(`   Routes updated: ${updated}`)
-  console.log(`   Skipped: ${skipped}`)
+  console.log(`   Routes updated (new keywords added): ${updated}`)
+  console.log(`   Routes already had all 4 phrases:   ${alreadyHad}`)
+  console.log(`\n   Example merged keywords for Ahmedabad → Surat:`)
+  console.log(`   ${mergeKeywords('Ahmedabad to Surat Cab, Ahmedabad Surat taxi', newPhrases('Ahmedabad', 'Surat'))}`)
 }
 
 main()
