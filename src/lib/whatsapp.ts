@@ -209,6 +209,8 @@ export interface VehicleBookingData {
   category?: string | null
   price?: number | null
   source?: string
+  /** Full page path where the booking button was clicked, e.g. /vehicles */
+  pageUrl?: string | null
 }
 
 export function buildVehicleBookingMessage(d: VehicleBookingData): string {
@@ -224,7 +226,9 @@ export function buildVehicleBookingMessage(d: VehicleBookingData): string {
       bullet('Inquiry Source', d.source || 'Our Cars Page'),
     ]),
     'Please share availability, pricing and booking details.',
-    WEBSITE_LINE,
+    d.pageUrl
+      ? `Page: https://${SITE_DOMAIN}${d.pageUrl}`
+      : WEBSITE_LINE,
   ])
 }
 

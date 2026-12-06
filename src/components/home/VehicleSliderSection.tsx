@@ -357,6 +357,7 @@ export default function VehicleSliderSection() {
                       seating: activeCar.seats,
                       category: activeCar.categoryLabel,
                       source: 'Homepage Fleet Section',
+                      pageUrl: '/',
                     }),
                     WA,
                   )}

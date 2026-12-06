@@ -286,6 +286,7 @@ export default function VehiclesPage() {
                             seating: v.seats,
                             category: v.type,
                             source: 'Our Cars Page',
+                            pageUrl: '/vehicles',
                           }),
                           WA,
                         )}
