@@ -95,6 +95,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
       minimumFare: defaultFare?.minimumFare ?? null,
       maximumFare: defaultFare?.maximumFare ?? null,
       source: 'Routes Page',
+      pageUrl: `/routes/${route.slug}`,
     }),
     WA,
   )
@@ -212,6 +213,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
                               minimumFare: fare.minimumFare,
                               maximumFare: fare.maximumFare,
                               source: 'Routes Page',
+                              pageUrl: `/routes/${route.slug}`,
                             }), WA)}
                               target="_blank" rel="noopener noreferrer"
                               style={{ display: 'inline-block', background: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0', fontWeight: 600, fontSize: 12, padding: '6px 14px', borderRadius: 8, textDecoration: 'none', whiteSpace: 'nowrap' }}>

@@ -149,6 +149,8 @@ export interface RouteBookingData {
   /** Maximum Fare = Minimum Fare + Applicable Extra Charge */
   maximumFare?: number | null
   source?: string
+  /** Full page URL where the booking button was clicked */
+  pageUrl?: string | null
 }
 
 export function buildRouteBookingMessage(d: RouteBookingData): string {
@@ -194,7 +196,9 @@ export function buildRouteBookingMessage(d: RouteBookingData): string {
     'Extra Charges (Toll, Parking & Tax) – Not Included in Fare',
     '',
     'Please confirm the final booking price.',
-  ].join('\n')
+    '',
+    d.pageUrl ? `Page: https://${SITE_DOMAIN}${d.pageUrl}` : `Website: ${SITE_DOMAIN}`,
+  ].filter(line => line !== null && line !== undefined).join('\n')
 }
 
 /* ── 3. Vehicle card booking ─────────────────────────────────────────────── */
