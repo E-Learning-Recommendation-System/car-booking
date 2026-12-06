@@ -54,6 +54,16 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: 'travel',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/images/radhe-krishana-logo.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [
+      { url: '/images/radhe-krishana-logo.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+  },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
