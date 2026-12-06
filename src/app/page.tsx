@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
@@ -66,7 +67,9 @@ export default async function HomePage() {
         <FAQSection />
 
         {/* 7. Blog Posts */}
-        <BlogSection />
+        <Suspense fallback={<div style={{ height: 300, background: '#f8fafc' }} />}>
+          <BlogSection />
+        </Suspense>
 
         {/* 8. Book CTA */}
         <ContactCTA />

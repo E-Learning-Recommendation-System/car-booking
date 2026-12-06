@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const route = await getRouteBySlug(routeSlug).catch(() => null)
   if (!route) return {}
   const { originCity: o, destinationCity: d } = route
-  const fares = await getFareEstimates(route.id).catch(() => [])
+  const fares = await getFareEstimates(route.id, route.distanceKm ? Number(route.distanceKm) : null).catch(() => [])
   const gen = generateRouteContent({
     originCity: o.name, destinationCity: d.name,
     distanceKm: route.distanceKm ? Number(route.distanceKm) : null,
@@ -71,10 +71,16 @@ export default async function RouteDetailPage({ params }: PageProps) {
   const route = await getRouteBySlug(routeSlug).catch(() => null)
   if (!route) notFound()
 
-  const fares = await getFareEstimates(route.id).catch(() => [])
+  // Fetch fares + related routes in PARALLEL — not sequential
   const { originCity: o, destinationCity: d } = route
+  const [fares, allOriginRoutes] = await Promise.all([
+    getFareEstimates(route.id, route.distanceKm ? Number(route.distanceKm) : null).catch(() => []),
+    getRoutesByOriginCity(o.slug).catch(() => []),
+  ])
+
   const distanceKm = route.distanceKm ? Number(route.distanceKm) : null
   const estimatedHours = route.estimatedHours ? Number(route.estimatedHours) : null
+  const relatedRoutes = allOriginRoutes.filter(r => r.id !== route.id).slice(0, 8)
 
   const content = generateRouteContent({
     originCity: o.name, destinationCity: d.name, distanceKm,
@@ -99,8 +105,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
     }),
     WA,
   )
-  const allOriginRoutes = await getRoutesByOriginCity(o.slug).catch(() => [])
-  const relatedRoutes = allOriginRoutes.filter(r => r.id !== route.id).slice(0, 8)
 
   return (
     <>

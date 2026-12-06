@@ -67,19 +67,27 @@ export interface FareEstimate {
  *   Minimum Fare = distanceKm × vehicle.perKmRate
  *   Extra Charge = getExtraCharge(distanceKm)
  *   Maximum Fare = Minimum Fare + Extra Charge
+ *
+ * Pass `knownDistanceKm` to skip the route DB re-fetch when the caller
+ * already has the route data (saves one sequential DB round-trip).
  */
-export async function getFareEstimates(routeId: number): Promise<FareEstimate[]> {
-  const route = await prisma.route.findUnique({
-    where: { id: routeId },
-  })
-  if (!route) return []
+export async function getFareEstimates(
+  routeId: number,
+  knownDistanceKm?: number | null,
+): Promise<FareEstimate[]> {
+  // If caller already knows the distance, skip the route re-fetch entirely.
+  let distanceKm: number | null = knownDistanceKm !== undefined ? knownDistanceKm : null
+
+  if (distanceKm === null) {
+    const route = await prisma.route.findUnique({ where: { id: routeId } })
+    if (!route) return []
+    distanceKm = toNum(route.distanceKm)
+  }
 
   const vehicles = await prisma.vehicle.findMany({
     where: { isActive: true },
     orderBy: { displayOrder: 'asc' },
   })
-
-  const distanceKm = toNum(route.distanceKm)
 
   return vehicles.map((vehicle) => {
     const perKmRate = toNum(vehicle.perKmRate) ?? 0

@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { buildWAUrl, buildGeneralEnquiryMessage } from '@/lib/whatsapp'
