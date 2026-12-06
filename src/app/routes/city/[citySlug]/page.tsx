@@ -103,6 +103,7 @@ export default async function CityRoutesPage({ params, searchParams }: PageProps
     originSlug: r.originCity.slug,
     destinationName: r.destinationCity.name,
     destinationSlug: r.destinationCity.slug,
+    minFare: r.priceOverrides[0]?.oneWayFare ?? null,
   }))
 
   return (
