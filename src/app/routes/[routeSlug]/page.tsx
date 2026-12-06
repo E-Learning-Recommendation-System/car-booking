@@ -5,7 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import {
-  MapPin, Clock, ArrowRight, Phone,
+  MapPin, Clock, ArrowRight, Phone, IndianRupee,
   MessageCircle, ChevronRight, Users, CheckCircle, Navigation,
 } from 'lucide-react'
 import { getRouteBySlug, getRoutesByOriginCity } from '@/lib/services/route-service'
