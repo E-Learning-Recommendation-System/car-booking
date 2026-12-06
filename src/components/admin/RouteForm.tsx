@@ -260,10 +260,14 @@ export default function RouteForm({ route, cities, vehicles = [] }: Props) {
               </span>
             </div>
             <div className="flex gap-2">
-              <input type="number" value={form.distanceKm} min={1} step="1"
-                onChange={e => { update('distanceKm', e.target.value); setKmSource('✏️ Manual') }}
+              <input
+                type="text"
+                inputMode="numeric"
+                value={form.distanceKm}
+                onChange={e => { update('distanceKm', e.target.value.replace(/[^0-9.]/g, '')); setKmSource('✏️ Manual') }}
                 placeholder="Auto-fetched or type manually"
-                className={inp('distanceKm')} />
+                className={inp('distanceKm')}
+              />
               <button type="button" title="Re-fetch distance"
                 onClick={() => fetchDistance(originName, destName)}
                 disabled={fetchingKm || !originName || !destName}
@@ -275,9 +279,14 @@ export default function RouteForm({ route, cities, vehicles = [] }: Props) {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Est. Travel Hours</label>
-            <input type="number" value={form.estimatedHours} min={0} step="0.5"
-              onChange={e => update('estimatedHours', e.target.value)}
-              placeholder="Auto-calculated" className={inp('estimatedHours')} />
+            <input
+              type="text"
+              inputMode="decimal"
+              value={form.estimatedHours}
+              onChange={e => update('estimatedHours', e.target.value.replace(/[^0-9.]/g, ''))}
+              placeholder="Auto-calculated"
+              className={inp('estimatedHours')}
+            />
           </div>
         </div>
 
