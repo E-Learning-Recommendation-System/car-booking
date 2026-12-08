@@ -173,6 +173,119 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
       'Ahmedabad airport outstation cab taxi service',
       'Ahmedabad city cab taxi service',
       'Ahmedabad fast cab taxi service online book',
+      'Surat railway station cab taxi book',
+      'Surat airport best cab taxi book',
+      'Surat top 10 cab taxi service',
+      'Surat best cab service',
+      'Surat cab taxi service',
+      'Surat one way cab taxi service',
+      'Surat outstation cab taxi service',
+      'Surat near me cab taxi service',
+      'Surat fast cab taxi service',
+      'Kamrej outstation cab taxi service online book',
+      // Bharuch
+      'Bharuch railway station cab taxi book',
+      'Bharuch best cab taxi service',
+      'Bharuch outstation cab taxi service',
+      'Bharuch near me cab taxi service',
+      'Bharuch one way cab taxi service',
+      'Bharuch fast cab taxi service online book',
+      'Bharuch airport cab taxi book',
+      'Bharuch top 10 cab taxi service',
+      // Amreli
+      'Amreli cab taxi service',
+      'Amreli best cab service',
+      'Amreli outstation cab taxi service',
+      'Amreli near me cab taxi service',
+      'Amreli one way cab taxi service',
+      'Amreli fast cab taxi service online book',
+      'Amreli top 10 cab taxi service',
+      // Rajkot
+      'Rajkot railway station cab taxi book',
+      'Rajkot airport best cab taxi book',
+      'Rajkot top 10 cab taxi service',
+      'Rajkot best cab service',
+      'Rajkot cab taxi service',
+      'Rajkot one way cab taxi service',
+      'Rajkot outstation cab taxi service',
+      'Rajkot near me cab taxi service',
+      'Rajkot fast cab taxi service online book',
+      // Gandhinagar
+      'Gandhinagar cab taxi service',
+      'Gandhinagar best cab service',
+      'Gandhinagar railway station cab taxi book',
+      'Gandhinagar outstation cab taxi service',
+      'Gandhinagar near me cab taxi service',
+      'Gandhinagar one way cab taxi service',
+      'Gandhinagar fast cab taxi service online book',
+      'Gandhinagar top 10 cab taxi service',
+      'Gandhinagar to Ahmedabad cab taxi service',
+      // New batch
+      'book taxi first',
+      'taxi service',
+      'Somnath cab book',
+      'Surat taxi cab book fast cab service',
+      'airport cab book',
+      // Ahmedabad
+      'Ahmedabad near me cab service', 'Ahmedabad fast taxi service', 'Ahmedabad online cab taxi book', 'Ahmedabad outstation cab taxi book', 'Ahmedabad one way taxi service', 'Ahmedabad one way cab taxi book', 'Ahmedabad best taxi service',
+      // Surat
+      'Surat near me cab service', 'Surat fast taxi service', 'Surat online cab taxi book', 'Surat outstation cab taxi book', 'Surat one way taxi service', 'Surat one way cab taxi book', 'Surat best taxi service',
+      // Vadodara
+      'Vadodara near me cab service', 'Vadodara fast taxi service', 'Vadodara online cab taxi book', 'Vadodara outstation cab taxi book', 'Vadodara one way taxi service', 'Vadodara one way cab taxi book', 'Vadodara best taxi service', 'Vadodara cab taxi service',
+      // Somnath
+      'Somnath near me cab service', 'Somnath fast taxi service', 'Somnath online cab taxi book', 'Somnath outstation cab taxi book', 'Somnath one way taxi service', 'Somnath best taxi service', 'Somnath cab taxi service',
+      // Dwarka
+      'Dwarka near me cab service', 'Dwarka fast taxi service', 'Dwarka online cab taxi book', 'Dwarka outstation cab taxi book', 'Dwarka one way taxi service', 'Dwarka best taxi service', 'Dwarka cab taxi service',
+      // Rajkot
+      'Rajkot near me cab service', 'Rajkot online cab taxi book',
+      // Bhavnagar
+      'Bhavnagar near me cab service', 'Bhavnagar fast taxi service', 'Bhavnagar online cab taxi book', 'Bhavnagar outstation cab taxi book', 'Bhavnagar one way taxi service', 'Bhavnagar one way cab taxi book', 'Bhavnagar best taxi service', 'Bhavnagar cab taxi service',
+      // Mahuva
+      'Mahuva near me cab service', 'Mahuva fast taxi service', 'Mahuva online cab taxi book', 'Mahuva outstation cab taxi book', 'Mahuva one way taxi service', 'Mahuva best taxi service', 'Mahuva cab taxi service',
+      // Diu
+      'Diu near me cab service', 'Diu fast taxi service', 'Diu online cab taxi book', 'Diu outstation cab taxi book', 'Diu one way taxi service', 'Diu best taxi service', 'Diu cab taxi service',
+      // Udaipur
+      'Udaipur near me cab service', 'Udaipur fast taxi service', 'Udaipur online cab taxi book', 'Udaipur outstation cab taxi book', 'Udaipur one way taxi service', 'Udaipur best taxi service', 'Udaipur cab taxi service',
+      // Abu Road
+      'Abu Road near me cab service', 'Abu Road fast taxi service', 'Abu Road online cab taxi book', 'Abu Road outstation cab taxi book', 'Abu Road one way taxi service', 'Abu Road best taxi service', 'Abu Road cab taxi service',
+      // Mount Abu
+      'Mount Abu near me cab service', 'Mount Abu fast taxi service', 'Mount Abu online cab taxi book', 'Mount Abu outstation cab taxi book', 'Mount Abu one way taxi service', 'Mount Abu best taxi service', 'Mount Abu cab taxi service',
+      // Bhuj
+      'Bhuj near me cab service', 'Bhuj fast taxi service', 'Bhuj online cab taxi book', 'Bhuj outstation cab taxi book', 'Bhuj one way taxi service', 'Bhuj best taxi service', 'Bhuj cab taxi service',
+      // Gandhidham
+      'Gandhidham near me cab service', 'Gandhidham fast taxi service', 'Gandhidham online cab taxi book', 'Gandhidham outstation cab taxi book', 'Gandhidham one way taxi service', 'Gandhidham best taxi service', 'Gandhidham cab taxi service',
+      // Morbi
+      'Morbi near me cab service', 'Morbi fast taxi service', 'Morbi online cab taxi book', 'Morbi outstation cab taxi book', 'Morbi one way taxi service', 'Morbi best taxi service', 'Morbi cab taxi service',
+      // Nathdwara
+      'Nathdwara near me cab service', 'Nathdwara fast taxi service', 'Nathdwara online cab taxi book', 'Nathdwara outstation cab taxi book', 'Nathdwara one way taxi service', 'Nathdwara best taxi service', 'Nathdwara cab taxi service',
+      // Vapi
+      'Vapi near me cab service', 'Vapi fast taxi service', 'Vapi online cab taxi book', 'Vapi outstation cab taxi book', 'Vapi one way taxi service', 'Vapi best taxi service', 'Vapi cab taxi service',
+      // Bharuch
+      'Bharuch near me cab service', 'Bharuch online cab taxi book',
+      // Ankleshwar
+      'Ankleshwar near me cab service', 'Ankleshwar fast taxi service', 'Ankleshwar online cab taxi book', 'Ankleshwar outstation cab taxi book', 'Ankleshwar one way taxi service', 'Ankleshwar best taxi service', 'Ankleshwar cab taxi service',
+      // Bardoli
+      'Bardoli near me cab service', 'Bardoli fast taxi service', 'Bardoli online cab taxi book', 'Bardoli outstation cab taxi book', 'Bardoli one way taxi service', 'Bardoli best taxi service', 'Bardoli cab taxi service',
+      // Ujjain
+      'Ujjain near me cab service', 'Ujjain fast taxi service', 'Ujjain online cab taxi book', 'Ujjain outstation cab taxi book', 'Ujjain one way taxi service', 'Ujjain best taxi service', 'Ujjain cab taxi service',
+      // Indore
+      'Indore near me cab service', 'Indore fast taxi service', 'Indore online cab taxi book', 'Indore outstation cab taxi book', 'Indore one way taxi service', 'Indore best taxi service', 'Indore cab taxi service',
+      // Anand
+      'Anand near me cab service', 'Anand fast taxi service', 'Anand online cab taxi book', 'Anand outstation cab taxi book', 'Anand one way taxi service', 'Anand best taxi service', 'Anand cab taxi service',
+      // Nadiad
+      'Nadiad near me cab service', 'Nadiad fast taxi service', 'Nadiad online cab taxi book', 'Nadiad outstation cab taxi book', 'Nadiad one way taxi service', 'Nadiad best taxi service', 'Nadiad cab taxi service',
+      // Mumbai Airport
+      'Mumbai airport near me cab service', 'Mumbai airport fast taxi service', 'Mumbai airport online cab taxi book', 'Mumbai airport outstation cab taxi book', 'Mumbai to Surat taxi service', 'Mumbai airport one way taxi service', 'Mumbai airport one way cab taxi book', 'Mumbai airport best taxi service', 'Mumbai cab taxi service', 'Mumbai airport taxi service',
+      // Daman
+      'Daman near me cab service', 'Daman fast taxi service', 'Daman online cab taxi book', 'Daman outstation cab taxi book', 'Daman one way taxi service', 'Daman best taxi service', 'Daman cab taxi service',
+      // Sagwara
+      'Sagwara near me cab service', 'Sagwara fast taxi service', 'Sagwara online cab taxi book', 'Sagwara outstation cab taxi book', 'Sagwara one way taxi service', 'Sagwara best taxi service', 'Sagwara cab taxi service',
+      // Silvassa
+      'Silvassa near me cab service', 'Silvassa fast taxi service', 'Silvassa online cab taxi book', 'Silvassa outstation cab taxi book', 'Silvassa one way taxi service', 'Silvassa best taxi service', 'Silvassa cab taxi service',
+      // Valsad
+      'Valsad near me cab service', 'Valsad fast taxi service', 'Valsad online cab taxi book', 'Valsad outstation cab taxi book', 'Valsad one way taxi service', 'Valsad best taxi service', 'Valsad cab taxi service',
+      // Kevadia Statue of Unity
+      'Kevadia near me cab service', 'Kevadia fast taxi service', 'Kevadia online cab taxi book', 'Statue of Unity cab taxi book', 'Kevadia outstation cab taxi book', 'Kevadia one way taxi service', 'Kevadia best taxi service', 'Statue of Unity cab service',
     ],
     absoluteTitle: true,
   },
