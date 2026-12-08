@@ -4,6 +4,9 @@ import { prisma } from '@/lib/prisma'
 import EnquiryActions from '@/components/admin/EnquiryActions'
 import { Mail } from 'lucide-react'
 
+// Always fetch fresh data — never serve a cached page
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = { title: 'Enquiries' }
 
 interface PageProps {

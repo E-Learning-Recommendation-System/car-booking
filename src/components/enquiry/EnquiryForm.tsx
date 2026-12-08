@@ -54,6 +54,15 @@ export default function EnquiryForm({ whatsappNumber = process.env.NEXT_PUBLIC_W
     }
     const msg = buildWhatsAppMessage(result.data)
     const url = buildWAUrl(msg, whatsappNumber)
+
+    // Save to admin panel (fire-and-forget — never blocks WhatsApp open)
+    saveEnquiry({
+      name: result.data.name,
+      phone: result.data.mobile,
+      subject: `Booking: ${result.data.pickup} → ${result.data.destination}`,
+      message: msg,
+    })
+
     const opened = window.open(url, '_blank', 'noopener,noreferrer')
     if (!opened) {
       alert('Could not open WhatsApp. Please contact us at +91 97230 97832.')

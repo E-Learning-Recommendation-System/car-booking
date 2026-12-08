@@ -6,6 +6,9 @@ import {
   IndianRupee, TrendingUp, Clock,
 } from 'lucide-react'
 
+// Always fetch fresh data — never serve a cached page
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = { title: 'Dashboard' }
 
 async function getStats() {
