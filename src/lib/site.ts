@@ -318,7 +318,7 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     keywords: ['taxi routes Gujarat', 'one way cab routes', 'intercity taxi routes', 'outstation routes India'],
   },
   faq: {
-    title: 'Frequently Asked Questions',
+    title: 'Frequently Asked Questions — Radhe Krishna Cab',
     description:
       'Answers to common questions about Radhe Krishna Cab — booking, pricing, vehicles, payment, airport transfers and more.',
     path: '/faq',

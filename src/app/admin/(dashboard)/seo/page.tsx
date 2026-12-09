@@ -33,11 +33,17 @@ const DEFAULT_PAGES = Object.entries(PAGE_LABELS).map(([pageKey, pageLabel]) => 
 })
 
 export default async function SeoPage() {
-  // Seed defaults
+  // Seed defaults — update title/description if they were changed in code
   for (const page of DEFAULT_PAGES) {
     await prisma.seoSettings.upsert({
       where: { pageKey: page.pageKey },
-      update: {},
+      update: {
+        title: page.title,
+        description: page.description,
+        keywords: page.keywords,
+        ogTitle: page.ogTitle,
+        ogDesc: page.ogDesc,
+      },
       create: {
         pageKey: page.pageKey,
         pageLabel: page.pageLabel,
