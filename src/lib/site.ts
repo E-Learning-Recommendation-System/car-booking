@@ -137,9 +137,9 @@ export type PageSeoDefaults = {
  */
 export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
   home: {
-    title: 'Radhe Krishna Cab — Taxi Service in India | One Way & Outstation Cabs',
+    title: 'Radhe Krishna Cab | One Way Taxi & Outstation Cab Gujarat',
     description:
-      'Book reliable one-way and outstation taxi service across India. Fixed fares from Ahmedabad, Surat, Vadodara, Rajkot and all major cities. Airport transfers, round trips and 24/7 support. Call +91 97230 97832.',
+      'Book affordable one-way taxi & outstation cabs with Radhe Krishna Cab. Serving Ahmedabad, Surat, Vadodara and 250+ cities. Get a quick cab booking quote.',
     path: '/',
     keywords: [
       'taxi India', 'one way taxi', 'outstation cab', 'Ahmedabad taxi',
@@ -292,21 +292,21 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
   about: {
     title: 'About Us — Trusted Taxi Service in Gujarat',
     description:
-      'Radhe Krishna Cab is a trusted taxi & outstation cab service with professional drivers, well-maintained vehicles and transparent pricing across 250+ cities in Gujarat & India.',
+      'Radhe Krishna Cab is a trusted taxi & cab service with professional drivers and transparent pricing across 250+ cities in Gujarat & India.',
     path: '/about',
     keywords: ['about Radhe Krishna Cab', 'trusted taxi service Gujarat', 'outstation cab company'],
   },
   services: {
     title: 'Taxi Services — Airport, Outstation & City Cabs',
     description:
-      'Radhe Krishna Cab offers a wide range of taxi services — airport transfers, city rides, outstation trips, corporate travel, family transport and more across Gujarat & India.',
+      'Radhe Krishna Cab offers airport transfers, city rides, outstation trips and corporate travel across Gujarat & India. Book now.',
     path: '/services',
     keywords: ['airport taxi service', 'outstation cab service', 'city cab service Gujarat', 'corporate car rental'],
   },
   vehicles: {
     title: 'Our Fleet — Cabs for Every Journey',
     description:
-      'Explore our fleet — Swift Dzire, Hyundai Aura, Maruti Suzuki Ertiga, Kia Carens, Toyota Innova Crysta, Tata Winger, Tempo Traveller (14 & 17 Seater) and Urbania Traveller. Vehicles for every group size. Book now.',
+      'Choose from Swift Dzire, Ertiga, Kia Carens, Innova Crysta, Tata Winger, Tempo Traveller & Urbania. Right vehicle for every group size. Book now.',
     path: '/vehicles',
     keywords: ['taxi fleet', 'Innova Crysta booking', 'Tempo Traveller rental Gujarat', 'SUV cab booking'],
   },
