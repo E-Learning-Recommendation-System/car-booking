@@ -33,6 +33,7 @@ export default function BulkSeoGenerator({ routes }: { routes: RouteItem[] }) {
   const [search, setSearch] = useState('')
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
   const [saveState, setSaveState] = useState<SaveState>('idle')
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [results, setResults] = useState<BulkResult[] | null>(null)
   const [summary, setSummary] = useState<{ total: number; generated: number; skipped: number } | null>(null)
   const [showResults, setShowResults] = useState(false)
@@ -93,34 +94,52 @@ export default function BulkSeoGenerator({ routes }: { routes: RouteItem[] }) {
     }
   }
 
-  // Run bulk generation
+  // Run bulk generation — sends in batches of 500 to stay within API limit
   const handleGenerate = async () => {
     if (targetIds.length === 0) return
     setSaveState('loading')
     setResults(null)
     setSummary(null)
     setShowResults(false)
+    setProgress({ done: 0, total: targetIds.length })
+
+    const BATCH_SIZE = 500
+    const allResults: BulkResult[] = []
+    let totalGenerated = 0
+    let totalSkipped = 0
+
     try {
-      const res = await fetch('/api/admin/seo/routes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          routeIds: targetIds,
-          mode,
-          overwriteManual,
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        setSaveState('error')
-        return
+      for (let i = 0; i < targetIds.length; i += BATCH_SIZE) {
+        const batch = targetIds.slice(i, i + BATCH_SIZE)
+        const res = await fetch('/api/admin/seo/routes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            routeIds: batch,
+            mode,
+            overwriteManual,
+          }),
+        })
+        const data = await res.json()
+        if (!res.ok) {
+          setSaveState('error')
+          setProgress(null)
+          return
+        }
+        allResults.push(...(data.results ?? []))
+        totalGenerated += data.summary?.generated ?? 0
+        totalSkipped += data.summary?.skipped ?? 0
+        setProgress({ done: Math.min(i + BATCH_SIZE, targetIds.length), total: targetIds.length })
       }
+
       setSaveState('done')
-      setResults(data.results)
-      setSummary(data.summary)
+      setResults(allResults)
+      setSummary({ total: targetIds.length, generated: totalGenerated, skipped: totalSkipped })
       setShowResults(true)
+      setProgress(null)
     } catch {
       setSaveState('error')
+      setProgress(null)
     }
   }
 
@@ -314,6 +333,19 @@ export default function BulkSeoGenerator({ routes }: { routes: RouteItem[] }) {
           <span className="flex items-center gap-1.5 text-sm text-red-500 font-medium">
             <AlertCircle className="w-4 h-4" /> Generation failed. Try again.
           </span>
+        )}
+        {saveState === 'loading' && progress && (
+          <div className="flex items-center gap-3 flex-1">
+            <div className="flex-1 bg-gray-200 rounded-full h-2 max-w-xs">
+              <div
+                className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${Math.round((progress.done / progress.total) * 100)}%` }}
+              />
+            </div>
+            <span className="text-xs text-gray-500 font-medium">
+              {progress.done} / {progress.total}
+            </span>
+          </div>
         )}
 
         {results && (
