@@ -12,6 +12,8 @@ import { SITE_URL } from '@/lib/site'
  * by the page's `noindex` check. If a route is noindexed, it stays out
  * of this sitemap to avoid contradicting that signal.
  */
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const routes = await prisma.route.findMany({

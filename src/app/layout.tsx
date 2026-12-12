@@ -28,7 +28,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 })
 
-const DEFAULT_TITLE = `${SITE_NAME} — Taxi Service in India | One Way & Outstation Cabs`
+const DEFAULT_TITLE = `Radhe Krishna Cab — Best Taxi & Cab Service in Gujarat | One Way Outstation`
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -115,6 +115,70 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(localBusinessJsonLd()) }}
+        />
+        {/* Brand Knowledge Panel Schema — helps Google show our info when brand name is searched */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml({
+            '@context': 'https://schema.org',
+            '@type': 'TaxiService',
+            '@id': 'https://radhekrishanacab.com/#taxiservice',
+            name: 'Radhe Krishna Cab',
+            alternateName: ['Radhe Krishana Cab', 'RadheKrishna Cab', 'Radhe Krishna Taxi'],
+            url: 'https://radhekrishanacab.com',
+            logo: 'https://radhekrishanacab.com/images/radhe-krishana-logo.png',
+            image: 'https://radhekrishanacab.com/images/radhe-krishana-logo.png',
+            description: 'Radhe Krishna Cab is a trusted one-way taxi and outstation cab service in Gujarat. Book affordable AC cabs from Ahmedabad, Surat, Vadodara, Rajkot and 250+ cities across India.',
+            telephone: '+919723097832',
+            email: 'info@radhekrishanacab.com',
+            address: [
+              {
+                '@type': 'PostalAddress',
+                streetAddress: '137, Muktidham Society, Punagam',
+                addressLocality: 'Surat',
+                addressRegion: 'Gujarat',
+                postalCode: '395010',
+                addressCountry: 'IN',
+              },
+              {
+                '@type': 'PostalAddress',
+                streetAddress: '107, Karunasagar Estate, Bapunagar',
+                addressLocality: 'Ahmedabad',
+                addressRegion: 'Gujarat',
+                postalCode: '382345',
+                addressCountry: 'IN',
+              },
+            ],
+            areaServed: [
+              'Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Bhuj',
+              'Dwarka', 'Somnath', 'Gandhinagar', 'Bharuch', 'Vapi',
+              'Bhavnagar', 'Jamnagar', 'Junagadh', 'Morbi', 'Anand',
+              'Nadiad', 'Gujarat', 'India',
+            ],
+            priceRange: '₹₹',
+            openingHours: 'Mo-Su 00:00-24:00',
+            sameAs: [
+              'https://www.facebook.com/people/Radhe-Krishana-Cab-Taxi-Service/61589139216659/',
+              'https://www.instagram.com/radhe_krishana_cab_taxi',
+            ],
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '4.8',
+              reviewCount: '500',
+              bestRating: '5',
+              worstRating: '1',
+            },
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Cab Services',
+              itemListElement: [
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'One Way Taxi Service', description: 'Pay only for one direction — no return fare' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Outstation Cab Service', description: 'Comfortable intercity cab across Gujarat and India' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Airport Transfer', description: 'On-time airport pickup and drop service' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Round Trip Cab', description: 'Fixed-rate round trip cab service' } },
+              ],
+            },
+          })}}
         />
       </body>
     </html>

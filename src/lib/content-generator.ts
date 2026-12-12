@@ -41,12 +41,12 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
 
   // ── SEO Title — 6 variants, each route gets one deterministically ─────────
   const seoTitle = pick([
-    `${o} to ${d} Taxi & Cab Booking | Radhe Krishna Cab`,
-    `Book One Way Taxi ${o} to ${d} | Radhe Krishna Cab`,
-    `${o} to ${d} Cab Service — ${km} | Radhe Krishna Cab`,
-    `Affordable ${o} to ${d} Taxi | Verified Drivers | Radhe Krishna Cab`,
-    `${o} to ${d} One Way Cab | Radhe Krishna Cab`,
-    `${d} Taxi from ${o} | Best Service Guaranteed | Radhe Krishna Cab`,
+    `${o} to ${d} Taxi Booking | One Way Cab | Radhe Krishna Cab`,
+    `${o} to ${d} One Way Taxi | Book Now | Radhe Krishna Cab`,
+    `${o} to ${d} Cab Service | ${km} | Radhe Krishna Cab`,
+    `Book ${o} to ${d} Taxi | Fixed Fare | Radhe Krishna Cab`,
+    `${o} to ${d} One Way Cab Booking | Radhe Krishna Cab`,
+    `${o} to ${d} Taxi | Best Price Guaranteed | Radhe Krishna Cab`,
   ], seed)
 
   // ── SEO Description — 6 variants ─────────────────────────────────────────
@@ -63,16 +63,22 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   const seoKeywords = [
     `${o} to ${d} taxi`,
     `${o} to ${d} cab`,
+    `${o} to ${d} taxi booking`,
+    `${o} to ${d} cab booking`,
+    `${o} to ${d} one way cab`,
+    `${o} to ${d} one way taxi`,
     `${d} to ${o} taxi`,
     `${d} to ${o} cab`,
     `one way taxi ${o} to ${d}`,
-    `outstation cab ${o}`,
+    `outstation cab ${o} to ${d}`,
     `${o} ${d} cab fare`,
     `book cab ${o} to ${d}`,
     `${o} to ${d} taxi price`,
-    `${o} to ${d} car rental`,
-    `Radhe Krishna Cab ${o}`,
-    `taxi service ${o} Gujarat`,
+    `${o} to ${d} taxi service`,
+    `Radhe Krishna Cab ${o} to ${d}`,
+    `taxi service ${o}`,
+    `cab service ${o}`,
+    `${o} outstation taxi`,
   ].join(', ')
 
   // ── Route Description — 8 fully original variants ─────────────────────────

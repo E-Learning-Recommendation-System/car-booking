@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma'
 import { SITE_URL } from '@/lib/site'
 
 /** Sitemap for published blog posts (/blog/sitemap.xml). */
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const posts = await prisma.blogPost.findMany({

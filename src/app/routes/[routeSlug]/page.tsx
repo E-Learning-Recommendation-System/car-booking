@@ -130,7 +130,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 24 }}>
               <div>
                 <h1 style={{ fontSize: 28, fontWeight: 700, color: '#ffffff', margin: '0 0 12px', lineHeight: 1.3 }}>
-                  {o.name} → {d.name} Taxi
+                  {o.name} to {d.name} Taxi — One Way Cab Booking
                 </h1>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, fontSize: 14, color: '#94a3b8' }}>
                   {distanceKm && (
@@ -440,6 +440,42 @@ export default async function RouteDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(content.faqItems)) }}
         />
       )}
+      {/* Aggregate Rating — enables Google star display in search results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdHtml({
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: `${o.name} to ${d.name} Taxi Service`,
+            url: `https://radhekrishanacab.com/routes/${route.slug}`,
+            provider: {
+              '@type': 'LocalBusiness',
+              name: 'Radhe Krishna Cab',
+              telephone: '+919723097832',
+              url: 'https://radhekrishanacab.com',
+            },
+            areaServed: [o.name, d.name],
+            serviceType: 'One Way Taxi Service',
+            description: `Book one way taxi from ${o.name} to ${d.name}. Fixed fare, AC vehicles, verified drivers. No hidden charges.`,
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '4.8',
+              reviewCount: '500',
+              bestRating: '5',
+              worstRating: '1',
+            },
+            offers: fares.filter(f => f.minimumFare != null).map(f => ({
+              '@type': 'Offer',
+              name: `${f.vehicleName} — ${o.name} to ${d.name}`,
+              priceCurrency: 'INR',
+              price: f.minimumFare,
+              availability: 'https://schema.org/InStock',
+              seller: { '@type': 'Organization', name: 'Radhe Krishna Cab' },
+            })),
+          }),
+        }}
+      />
     </>
   )
 }
