@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
+import WALink from '@/components/ui/WALink'
 import Link from 'next/link'
 import {
   Car, Star, User, Shield, Users, Plane, MapPin,
@@ -276,11 +277,12 @@ export default function ServicesPage() {
                 <Link href="/routes" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#08a9ee', color: '#ffffff', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem 1.75rem', borderRadius: '50px', textDecoration: 'none' }}>
                   <MapPin size={16} /> Explore All Routes
                 </Link>
-                <a href={WA_URL}
-                  target="_blank" rel="noopener noreferrer"
+                <WALink href={WA_URL}
+                  subject="Services Page — WhatsApp Us"
+                  source="Services Page"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#22c55e', color: '#ffffff', fontWeight: 700, fontSize: '0.9375rem', padding: '0.875rem 1.75rem', borderRadius: '50px', textDecoration: 'none' }}>
                   <MessageCircle size={16} /> WhatsApp Us
-                </a>
+                </WALink>
               </div>
             </div>
           </div>
@@ -311,14 +313,15 @@ export default function ServicesPage() {
               <a href="tel:+919723097832" className="btn btn-primary" style={{ padding: '0.875rem 2rem' }}>
                 <Phone size={16} /> Call Now
               </a>
-              <a
+              <WALink
                 href={WA_URL}
-                target="_blank" rel="noopener noreferrer"
+                subject="Services CTA — WhatsApp Us"
+                source="Services Page"
                 className="btn btn-outline-white"
                 style={{ padding: '0.875rem 2rem' }}
               >
                 <MessageCircle size={16} /> WhatsApp Us
-              </a>
+              </WALink>
               <Link href="/contact#enquiry" className="btn btn-outline-white" style={{ padding: '0.875rem 2rem' }}>
                 Enquire Now <ArrowRight size={15} />
               </Link>

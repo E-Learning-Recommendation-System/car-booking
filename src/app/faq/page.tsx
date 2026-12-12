@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
+import WALink from '@/components/ui/WALink'
 import FAQSection from '@/components/home/FAQSection'
 import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
@@ -51,15 +52,15 @@ export default function FAQPage() {
             >
               Contact Us
             </Link>
-            <a
+            <WALink
               href={WA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              subject="FAQ Page — Ask on WhatsApp"
+              source="FAQ Page"
               className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105 shadow-md shadow-green-500/25"
             >
               <MessageCircle className="w-4 h-4" />
               Ask on WhatsApp
-            </a>
+            </WALink>
           </div>
         </div>
       </main>

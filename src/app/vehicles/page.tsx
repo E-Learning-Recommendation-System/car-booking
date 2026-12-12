@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
+import WALink from '@/components/ui/WALink'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Phone, MessageCircle, Users, Settings2, Star } from 'lucide-react'
@@ -279,7 +280,7 @@ export default function VehiclesPage() {
                         <Phone size={14} color="#08A9EE" />
                         Call
                       </a>
-                      <a
+                      <WALink
                         href={buildWAUrl(
                           buildVehicleBookingMessage({
                             vehicleName: v.name,
@@ -290,8 +291,8 @@ export default function VehiclesPage() {
                           }),
                           WA,
                         )}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        subject={`Vehicle Booking — ${v.name}`}
+                        source="Vehicles Page"
                         style={{
                           display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
                           background: 'linear-gradient(135deg, #08A9EE 0%, #0284c7 100%)',
@@ -305,7 +306,7 @@ export default function VehiclesPage() {
                       >
                         <MessageCircle size={14} />
                         Book Now
-                      </a>
+                      </WALink>
                     </div>
                   </div>
                 </article>
@@ -344,7 +345,7 @@ export default function VehiclesPage() {
                   <a href={`tel:${rawPhone}`} className="btn btn-primary" style={{ padding: '0.875rem 2rem' }}>
                     <Phone size={16} /> Call Now: {PHONE}
                   </a>
-                  <a
+                  <WALink
                     href={buildWAUrl(
                       buildGeneralEnquiryMessage({
                         sourcePage: 'Our Cars Page',
@@ -352,12 +353,13 @@ export default function VehiclesPage() {
                       }),
                       WA,
                     )}
-                    target="_blank" rel="noopener noreferrer"
+                    subject="Vehicles Page — WhatsApp Us"
+                    source="Vehicles Page"
                     className="btn btn-outline-white"
                     style={{ padding: '0.875rem 2rem' }}
                   >
                     <MessageCircle size={16} /> WhatsApp Us
-                  </a>
+                  </WALink>
                 </div>
               </div>
             </div>
