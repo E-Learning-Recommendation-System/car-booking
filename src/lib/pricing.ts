@@ -6,6 +6,76 @@ function toNum(d: unknown): number | null {
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
+ * DISTANCE-WISE FARE SLABS (per vehicle type)
+ * ──────────────────────────────────────────────────────────────────────────
+ * Each slab defines:  minKm, maxKm, minFare, maxFare
+ * When distanceKm falls in a slab → use that slab's fare range.
+ * Beyond the last slab → fall back to perKmRate × distance calculation.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+export interface FareSlab {
+  minKm: number
+  maxKm: number
+  minFare: number
+  maxFare: number
+}
+
+export const VEHICLE_FARE_SLABS: Record<string, FareSlab[]> = {
+  // Swift Dzire / Swift Desire (sedan)
+  'swift': [
+    { minKm: 50, maxKm: 99,  minFare: 1100, maxFare: 1700 },
+  ],
+  // Ertiga (6-seater MPV)
+  'ertiga': [
+    { minKm: 50, maxKm: 99,  minFare: 1500, maxFare: 2200 },
+  ],
+  // Kia Carens (6-seater)
+  'kia': [
+    { minKm: 50, maxKm: 99,  minFare: 2100, maxFare: 3300 },
+  ],
+  'carens': [
+    { minKm: 50, maxKm: 99,  minFare: 2100, maxFare: 3300 },
+  ],
+  // Innova Crysta / Innova
+  'innova': [
+    { minKm: 50, maxKm: 99,  minFare: 3000, maxFare: 4500 },
+  ],
+  'crysta': [
+    { minKm: 50, maxKm: 99,  minFare: 3000, maxFare: 4500 },
+  ],
+}
+
+/**
+ * Looks up a fare slab for a given vehicle name and distance.
+ * Vehicle name is matched by keyword (case-insensitive).
+ * Returns null if no slab matches.
+ */
+export function getSlabFare(
+  vehicleName: string,
+  distanceKm: number,
+): { minFare: number; maxFare: number } | null {
+  const nameLower = vehicleName.toLowerCase()
+
+  // Find which vehicle group this name belongs to
+  let slabs: FareSlab[] | null = null
+  for (const [keyword, s] of Object.entries(VEHICLE_FARE_SLABS)) {
+    if (nameLower.includes(keyword)) {
+      slabs = s
+      break
+    }
+  }
+  if (!slabs) return null
+
+  // Find matching distance slab
+  for (const slab of slabs) {
+    if (distanceKm >= slab.minKm && distanceKm <= slab.maxKm) {
+      return { minFare: slab.minFare, maxFare: slab.maxFare }
+    }
+  }
+  return null
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
  * DISTANCE-WISE EXTRA CHARGE SLABS
  * ──────────────────────────────────────────────────────────────────────────
  * Below 100 KM  → ₹0 extra charge
@@ -93,6 +163,21 @@ export async function getFareEstimates(
     const perKmRate = toNum(vehicle.perKmRate) ?? 0
 
     if (distanceKm !== null && distanceKm > 0) {
+      // 1. Check if a fixed slab applies for this vehicle + distance
+      const slab = getSlabFare(vehicle.name, distanceKm)
+      if (slab) {
+        return {
+          vehicleId: vehicle.id,
+          vehicleName: vehicle.name,
+          perKmRate,
+          minimumFare: slab.minFare,
+          maximumFare: slab.maxFare,
+          extraCharge: slab.maxFare - slab.minFare,
+          distanceKm,
+        }
+      }
+
+      // 2. Fallback: perKmRate × distance + extra charge slab
       const minimumFare = Math.ceil(distanceKm * perKmRate)
       const extraCharge = getExtraCharge(distanceKm)
       const maximumFare = minimumFare + extraCharge
