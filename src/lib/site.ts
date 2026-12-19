@@ -24,14 +24,12 @@ export const OG_IMAGE = '/images/radhe-krishana-logo.png'
 
 /** Service areas the business actually markets (never invent new ones). */
 export const AREA_SERVED = [
-  'Ahmedabad',
-  'Surat',
-  'Vadodara',
-  'Rajkot',
-  'Bhuj',
-  'Dwarka',
-  'Somnath',
-  'Gujarat',
+  'Ahmedabad', 'Surat', 'Vadodara', 'Rajkot',
+  'Bhuj', 'Dwarka', 'Somnath', 'Gandhinagar',
+  'Bharuch', 'Vapi', 'Bhavnagar', 'Jamnagar',
+  'Junagadh', 'Morbi', 'Anand', 'Nadiad',
+  'Mehsana', 'Amreli', 'Porbandar', 'Palanpur',
+  'Gujarat', 'India',
 ]
 
 /** Real social profiles, used as `sameAs` entity signals. */
@@ -294,42 +292,45 @@ export const PAGE_SEO_DEFAULTS: Record<string, PageSeoDefaults> = {
     description:
       'Radhe Krishna Cab is a trusted taxi & cab service with professional drivers and transparent pricing across 250+ cities in Gujarat & India.',
     path: '/about',
-    keywords: ['about Radhe Krishna Cab', 'trusted taxi service Gujarat', 'outstation cab company'],
+    keywords: [
+      'about Radhe Krishna Cab', 'trusted taxi service Gujarat', 'outstation cab company',
+      'best cab company Gujarat', 'verified drivers cab service', 'Radhe Krishna Cab reviews',
+    ],
   },
   services: {
     title: 'Taxi Services — Airport, Outstation & City Cabs',
     description:
       'Radhe Krishna Cab offers airport transfers, city rides, outstation trips and corporate travel across Gujarat & India. Book now.',
     path: '/services',
-    keywords: ['airport taxi service', 'outstation cab service', 'city cab service Gujarat', 'corporate car rental'],
+    keywords: ['airport taxi service', 'outstation cab service', 'city cab service Gujarat', 'corporate car rental', 'one way taxi service', 'round trip cab Gujarat', 'airport transfer Ahmedabad'],
   },
   vehicles: {
     title: 'Our Fleet — Cabs for Every Journey',
     description:
       'Choose from Swift Dzire, Ertiga, Kia Carens, Innova Crysta, Tata Winger, Tempo Traveller & Urbania. Right vehicle for every group size. Book now.',
     path: '/vehicles',
-    keywords: ['taxi fleet', 'Innova Crysta booking', 'Tempo Traveller rental Gujarat', 'SUV cab booking'],
+    keywords: ['taxi fleet Gujarat', 'Innova Crysta booking', 'Tempo Traveller rental Gujarat', 'SUV cab booking', 'Swift Dzire taxi', 'Ertiga cab service', '7 seater cab Gujarat'],
   },
   routes: {
     title: 'All Taxi Routes — One Way & Outstation Cabs',
     description:
       'Browse all intercity taxi routes across Gujarat and India. Select your pickup city to see available one-way cab routes with fixed fares. Radhe Krishna Cab.',
     path: '/routes',
-    keywords: ['taxi routes Gujarat', 'one way cab routes', 'intercity taxi routes', 'outstation routes India'],
+    keywords: ['taxi routes Gujarat', 'one way cab routes', 'intercity taxi routes', 'outstation routes India', 'Gujarat city to city taxi', 'Ahmedabad to Surat cab', 'Gujarat outstation cab'],
   },
   faq: {
     title: 'Frequently Asked Questions — Radhe Krishna Cab',
     description:
       'Answers to common questions about Radhe Krishna Cab — booking, pricing, vehicles, payment, airport transfers and more.',
     path: '/faq',
-    keywords: ['taxi booking FAQ', 'cab service questions', 'one way taxi FAQ'],
+    keywords: ['taxi booking FAQ', 'cab service questions', 'one way taxi FAQ', 'how to book taxi Gujarat', 'cab fare questions'],
   },
   contact: {
     title: 'Contact Us — Call +91 97230 97832',
     description:
       'Contact Radhe Krishna Cab for taxi booking enquiries. Call or WhatsApp +91 97230 97832. Serving all major cities in Gujarat.',
     path: '/contact',
-    keywords: ['contact taxi service', 'cab booking contact', 'taxi number Gujarat'],
+    keywords: ['contact taxi service', 'cab booking contact', 'taxi number Gujarat', 'WhatsApp cab booking', 'Radhe Krishna Cab contact'],
   },
 }
 

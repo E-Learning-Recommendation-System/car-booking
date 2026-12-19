@@ -161,13 +161,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               'https://www.facebook.com/people/Radhe-Krishana-Cab-Taxi-Service/61589139216659/',
               'https://www.instagram.com/radhe_krishana_cab_taxi',
             ],
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.8',
-              reviewCount: '500',
-              bestRating: '5',
-              worstRating: '1',
-            },
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: 'Cab Services',

@@ -23,11 +23,57 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { citySlug } = await params
   const city = await getCityBySlug(citySlug).catch(() => null)
   if (!city) return {}
+
+  const c = city.name
+
+  // City alternate name map for keyword coverage (misspellings + local names)
+  const CITY_ALTERNATES: Record<string, string[]> = {
+    'Ahmedabad': ['Ahemdabad', 'Ahmadabad', 'Amdavad', 'Ahmdabad'],
+    'Vadodara':  ['Baroda', 'Vadodra', 'Badodara'],
+    'Surat':     ['Surt', 'Suratt', 'Soorat'],
+    'Bhavnagar': ['Bhavanagar', 'Bhavnager', 'Bhawnagar'],
+    'Rajkot':    ['Rajkott', 'Rajkote'],
+    'Mumbai':    ['Bombay', 'Mumabi'],
+    'Pune':      ['Poona'],
+    'Bengaluru': ['Bangalore', 'Banglore'],
+    'Chennai':   ['Madras'],
+    'Kolkata':   ['Calcutta'],
+    'Dwarka':    ['Dwaraka', 'Dwarika'],
+    'Junagadh':  ['Junagarh', 'Junagad'],
+    'Bharuch':   ['Broach', 'Bharuach'],
+    'Gandhinagar': ['Gandhi Nagar'],
+    'Jamnagar':  ['Jamnagr'],
+    'Morbi':     ['Morbhi'],
+    'Mehsana':   ['Mahesana'],
+  }
+
+  const alternates = CITY_ALTERNATES[c] ?? []
+
+  const keywords = [
+    `taxi from ${c}`,
+    `${c} cab service`,
+    `${c} outstation taxi`,
+    `one way cab ${c}`,
+    `${c} to all cities taxi`,
+    `best cab service in ${c}`,
+    `${c} taxi booking`,
+    `${c} cab booking online`,
+    `${c} airport taxi`,
+    `${c} railway station cab`,
+    `${c} outstation cab booking`,
+    `${c} one way taxi service`,
+    `${c} to Gujarat taxi`,
+    `Radhe Krishna Cab ${c}`,
+    // Alternate name coverage
+    ...alternates.map(alt => `${alt} cab service`),
+    ...alternates.map(alt => `${alt} to all cities taxi`),
+  ]
+
   return pageMetadata({
-    title: `Taxi from ${city.name} — All One-Way Routes & Fares | Radhe Krishna Cab`,
-    description: `Browse all one-way taxi routes from ${city.name}. Fixed fares, AC vehicles, verified drivers. Book your outstation cab from ${city.name} now.`,
+    title: `Taxi from ${c} — All One-Way Routes & Fares | Radhe Krishna Cab`,
+    description: `Book one-way taxi from ${c} to 250+ cities. Fixed fares, AC vehicles, professional drivers. ${alternates.length > 0 ? `Also known as ${alternates[0]}. ` : ''}Call +91 97230 97832 for instant booking.`,
     path: `/routes/city/${city.slug}`,
-    keywords: [`taxi from ${city.name}`, `${city.name} cab service`, `${city.name} outstation taxi`, `one way cab ${city.name}`],
+    keywords,
     absoluteTitle: true,
   })
 }

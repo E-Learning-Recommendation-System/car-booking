@@ -440,7 +440,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(content.faqItems)) }}
         />
       )}
-      {/* Aggregate Rating — enables Google star display in search results */}
+      {/* Price + Service schema with actual fare offers */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -458,13 +458,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
             areaServed: [o.name, d.name],
             serviceType: 'One Way Taxi Service',
             description: `Book one way taxi from ${o.name} to ${d.name}. Fixed fare, AC vehicles, verified drivers. No hidden charges.`,
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.8',
-              reviewCount: '500',
-              bestRating: '5',
-              worstRating: '1',
-            },
             offers: fares.filter(f => f.minimumFare != null).map(f => ({
               '@type': 'Offer',
               name: `${f.vehicleName} — ${o.name} to ${d.name}`,

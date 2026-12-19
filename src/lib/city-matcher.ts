@@ -28,8 +28,77 @@ export function normalizeSearchText(value: string) {
 
 function cityAliases(name: string) {
   const normalized = normalizeSearchText(name)
-  if (normalized === 'vadodara') return [normalized, 'baroda']
-  if (normalized === 'baroda') return [normalized, 'vadodara']
+
+  const ALIAS_MAP: Record<string, string[]> = {
+    // Ahmedabad — most common Gujarati/misspelled variants
+    'ahmedabad':  ['ahmedabad', 'ahemdabad', 'ahmadabad', 'ahmdabad', 'amdavad', 'amdabad', 'ahmedbad', 'ahmadabad', 'ahamadabad'],
+    // Vadodara / Baroda
+    'vadodara':   ['vadodara', 'baroda', 'vadodra', 'vadodraa', 'badodara', 'vododara'],
+    'baroda':     ['baroda', 'vadodara', 'vadodra'],
+    // Surat
+    'surat':      ['surat', 'surt', 'suratt', 'soorat', 'suart'],
+    // Bhavnagar
+    'bhavnagar':  ['bhavnagar', 'bhavanagar', 'bhavnager', 'bhavnagarh', 'bhawnagar'],
+    // Rajkot
+    'rajkot':     ['rajkot', 'rajkott', 'rajkote'],
+    // Gandhinagar
+    'gandhinagar':['gandhinagar', 'gandhi nagar', 'gandhidham', 'gandhinagr'],
+    // Mumbai
+    'mumbai':     ['mumbai', 'bombay', 'mumabi', 'mumbai city'],
+    // Pune
+    'pune':       ['pune', 'poona', 'puna'],
+    // Bengaluru / Bangalore
+    'bengaluru':  ['bengaluru', 'bangalore', 'bangaluru', 'banglore'],
+    'bangalore':  ['bangalore', 'bengaluru', 'bangaluru', 'banglore'],
+    // Chennai
+    'chennai':    ['chennai', 'madras', 'chenai'],
+    // Kolkata
+    'kolkata':    ['kolkata', 'calcutta', 'kolkatta'],
+    // Hyderabad
+    'hyderabad':  ['hyderabad', 'hydrabad', 'hyd'],
+    // Jamnagar
+    'jamnagar':   ['jamnagar', 'jamnagr', 'jamnagr'],
+    // Junagadh
+    'junagadh':   ['junagadh', 'junagarh', 'junagad', 'junagad'],
+    // Dwarka
+    'dwarka':     ['dwarka', 'dwaraka', 'dwarika'],
+    // Somnath
+    'somnath':    ['somnath', 'somnatha', 'somanath'],
+    // Bhuj
+    'bhuj':       ['bhuj', 'bhuj city'],
+    // Anand
+    'anand':      ['anand', 'aanand', 'annad'],
+    // Nadiad
+    'nadiad':     ['nadiad', 'nadiyadh', 'nadiyd'],
+    // Bharuch
+    'bharuch':    ['bharuch', 'bharuach', 'bharuch city', 'broach'],
+    // Vapi
+    'vapi':       ['vapi', 'vapi city'],
+    // Morbi
+    'morbi':      ['morbi', 'morbi city', 'morbhi'],
+    // Mehsana
+    'mehsana':    ['mehsana', 'mahesana', 'mehsana city'],
+    // Amreli
+    'amreli':     ['amreli', 'amrely'],
+    // Porbandar
+    'porbandar':  ['porbandar', 'porbander', 'porbandar city'],
+    // Palanpur
+    'palanpur':   ['palanpur', 'palanpure'],
+    // Gandhidham
+    'gandhidham': ['gandhidham', 'gandhi dham', 'gandhidham city'],
+    // Delhi
+    'delhi':      ['delhi', 'new delhi', 'dilli', 'newdelhi'],
+    // Ahmedabad Airport
+    'ahmedabad airport': ['ahmedabad airport', 'amdavad airport', 'svp airport', 'sardar vallabhbhai patel airport'],
+  }
+
+  // Check if this city name matches any alias group
+  for (const [canonical, aliases] of Object.entries(ALIAS_MAP)) {
+    if (normalized === canonical || aliases.includes(normalized)) {
+      return aliases
+    }
+  }
+
   return [normalized]
 }
 

@@ -60,6 +60,19 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
   ], seed + 1)
 
   // ── SEO Keywords ──────────────────────────────────────────────────────────
+  // Misspelling/alternate name map for top cities
+  const CITY_ALT: Record<string, string> = {
+    'Ahmedabad': 'Ahemdabad',
+    'Vadodara':  'Baroda',
+    'Surat':     'Surt',
+    'Bhavnagar': 'Bhavanagar',
+    'Rajkot':    'Rajkott',
+    'Mumbai':    'Bombay',
+    'Bengaluru': 'Bangalore',
+  }
+  const oAlt = CITY_ALT[o] ?? null
+  const dAlt = CITY_ALT[d] ?? null
+
   const seoKeywords = [
     `${o} to ${d} taxi`,
     `${o} to ${d} cab`,
@@ -79,6 +92,10 @@ export function generateRouteContent(input: RouteContentInput): GeneratedContent
     `taxi service ${o}`,
     `cab service ${o}`,
     `${o} outstation taxi`,
+    // Misspelling/alternate name variants
+    ...(oAlt ? [`${oAlt} to ${d} taxi`, `${oAlt} to ${d} cab`] : []),
+    ...(dAlt ? [`${o} to ${dAlt} taxi`, `${o} to ${dAlt} cab`] : []),
+    ...(oAlt && dAlt ? [`${oAlt} to ${dAlt} taxi`] : []),
   ].join(', ')
 
   // ── Route Description — 8 fully original variants ─────────────────────────
